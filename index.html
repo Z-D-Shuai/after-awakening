@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <link rel="preload" as="image" href="/assets/corridor.jpg" />
     <title>醒来之后</title>
     <link rel="icon" href="data:," />
     <style>
@@ -20,7 +21,7 @@
         display: grid;
         place-content: center;
         background: #080b0a;
-        font: 20px SimSun;
+        z-index: 8; font: clamp(14px, 3vw, 20px) SimSun;
         letter-spacing: 0.26em;
       }
       #loading[hidden] {
@@ -33,9 +34,7 @@
     <div id="shade"></div>
     <main id="panel"></main>
     <div id="hud"></div>
-    <div id="preflight" aria-label="入场检查">
-      <img src="/assets/corridor.jpg" alt="" />
-    </div>
+
     <div id="loading" role="status">正在载入《醒来之后》…</div>
     <script type="module" src="/src/entry.ts"></script>
   </body>

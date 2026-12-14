@@ -65,6 +65,7 @@ try {
   await p.route('**/assets/ambush*.jpg', atlas.handler, { times: 1 })
   await p.route('**/Patient.glb', patient.handler, { times: 1 })
   await p.goto(url, { waitUntil: 'domcontentloaded' })
+  await p.locator('[data-mode="desktop"]').click()
   await p.locator('[data-phase=keys]').waitFor()
   await engine.started
   assert.equal(await p.locator('#panel:empty').count(), 1)
@@ -327,6 +328,7 @@ try {
   await button('取消').click()
   assert.equal(await focused(), 'start')
   await p.reload()
+  await p.locator('[data-mode="desktop"]').click()
   await home()
   await button('继续游戏').click()
   await stage('stir')

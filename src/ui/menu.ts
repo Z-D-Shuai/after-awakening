@@ -1,3 +1,4 @@
+import { touch, deviceDefaults, guidance, prefs } from './device'
 import { cover, chapters } from './cover'
 import { Lamplight } from './lamplight'
 import { wardName, type WardSave } from '../game/wardPlan'
@@ -9,7 +10,7 @@ import type { Mirror } from '../game/mirror'
 import { drawBoard } from './relay'
 import { settingsSheet, controlSheet } from './options'
 import { chapterTitle, fadeTitle, zh as l } from './text'
-import { defaults, files, prefs, store } from '../game/config'
+import { defaults, files, store } from '../game/config'
 import type { Prison, Save } from '../game/prison'
 const button = (name: string, id: string, disabled = false) =>
   '<button data-do="' + id + '" ' + (disabled ? 'disabled' : '') + '>' + name + '</button>'
@@ -91,6 +92,9 @@ export class Menu {
       if (!b?.dataset.do || b.disabled) return
       this.tick()
       switch (b.dataset.do) {
+        case 'mode':
+          location.reload()
+          break
         case 'start':
           if (this.data && !this.data.done && this.data.seconds > 1) this.open('confirm')
           else this.play(false, false)
@@ -144,7 +148,7 @@ export class Menu {
           this.open('credits')
           break
         case 'reset':
-          Object.assign(this.g.settings, defaults)
+          Object.assign(this.g.settings, deviceDefaults())
           this.draw('reset')
           break
         case 'back':
@@ -192,7 +196,7 @@ export class Menu {
       else await document.documentElement.requestFullscreen()
     } catch {
       const b = this.panel.querySelector<HTMLButtonElement>('[data-do="full"]')
-      if (b) (b.querySelector('span') || b).textContent = '请按 F11 切换全屏'
+      if (b) (b.querySelector('span') || b).textContent = touch ? '当前环境不支持全屏' : '请按 F11 切换全屏'
     }
   }
   options() {
@@ -250,6 +254,7 @@ export class Menu {
   draw(restore?: string) {
     this.light = undefined
     delete this.panel.dataset.clue
+    this.mirrorHUD.last = ''
     this.wardHUD.signature = ''
     this.hud.innerHTML = ''
     this.lastPrompt = ''
@@ -322,7 +327,7 @@ export class Menu {
         html =
           '<section class="sheet"><h2>' +
           l.credits +
-          '</h2><p>《' +
+          '</h2><p>' + l.creator + '</p><p>《' +
           l.title +
           '》　' +
           l.chapterName +
@@ -331,7 +336,7 @@ export class Menu {
           '　／　第三章　' +
           mirrorName +
           '</p>' +
-          '<p>' + l.creator + '</p><p>人体与骨骼基础　MakeHuman Community　CC0<br>环境材质　Poly Haven　CC0<br>角色与医院道具　Mint　CC0</p>' +
+          '<p>人体与骨骼基础　MakeHuman Community　CC0<br>环境材质　Poly Haven　CC0<br>角色与医院道具　Mint　CC0</p>' +
           '<p>声音　Horror Sound Library · Little Robot Sound Factory<br>www.littlerobotsoundfactory.com　CC BY 3.0<br>Monster Sound Effects Pack · Ogrebane　CC0<br>Horror Hit Soundpack 1 · psychhead_　CC0</p>' +
           '<p>渲染　Three.js　MIT<br><a href="./credits.txt" target="_blank" rel="noopener">完整素材来源与许可</a></p><div class="actions">' +
           button(l.back, 'back') +
@@ -347,6 +352,7 @@ export class Menu {
           html =
             '<section class="finale"><h2>' +
             (run.length === 3 ? '全篇通关' : '终章结束') +
+            '<small>' + l.creator + '</small>' +
             '</h2><p class="epilogue">你屏住了呼吸。镜子里的人没有。</p><div class="stats"><span>本次用时<strong>' +
             formatTime(elapsed) +
             '</strong></span><span>失败次数<strong>' +
@@ -355,8 +361,6 @@ export class Menu {
             run
               .map((d, i) => names[i] + '　' + formatTime(d.seconds) + '　失败 ' + d.deaths + ' 次')
               .join('<br>') +
-            '</p><p class="creator">' +
-            l.creator +
             '</p><nav>' +
             button(l.main, 'home') +
             button('重新开始游戏', 'start') +
@@ -415,7 +419,7 @@ export class Menu {
       return
     }
     if (this.ward) {
-      this.wardHUD.draw(this.ward, this.locked, this.warn)
+      this.wardHUD.draw(this.ward, this.locked || touch, this.warn)
       return
     }
     const g = this.g
@@ -433,7 +437,7 @@ export class Menu {
       if (this.lastPrompt !== signature) {
         if (!this.lastPrompt.startsWith('panel:'))
           this.hud.innerHTML =
-            '<section id="relay"><h2></h2><canvas id="circuit" aria-label="转运闸配电盘"></canvas><p><kbd>WASD</kbd>选择<kbd>E</kbd>旋转<kbd>Q</kbd>退出</p></section>'
+            '<section id="relay"><h2></h2><canvas id="circuit" aria-label="转运闸配电盘"></canvas><p>' + (touch ? '轻点瓷钮旋转' : '<kbd>WASD</kbd>选择<kbd>E</kbd>旋转<kbd>Q</kbd>退出') + '</p></section>'
         this.hud.querySelector('h2')!.innerText = g.powered
           ? 'B 闸已通电'
           : '转动瓷钮，将左侧电源接到右侧 B 闸'
@@ -447,7 +451,7 @@ export class Menu {
         ? 'record' + g.note
         : g.stage === 'death' && g.time > 1.63
           ? l.fail
-          : g.action || (this.warn ? l.offline : g.hint || (!this.locked && g.free ? l.locked : ''))
+          : g.action || (this.warn ? l.offline : g.hint || (!touch && !this.locked && g.free ? l.locked : ''))
     const state = [msg, g.free, g.settings.assist].join('/')
     if (state !== this.lastPrompt) {
       this.lastPrompt = state
@@ -474,7 +478,7 @@ export class Menu {
             g.action +
             (g.mode || g.action === '拉开隔离门' ? '<div class="meter"><i></i></div>' : '') +
             '</div>'
-        else if (msg) content += '<div id="prompt"><small>' + msg + '</small></div>'
+        else if (msg) content += '<div id="prompt"><small>' + guidance(msg) + '</small></div>'
       }
       this.hud.innerHTML = content
     }

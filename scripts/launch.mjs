@@ -3,10 +3,11 @@ import { spawn } from 'node:child_process'
 import { createReadStream, appendFileSync, statSync, existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-const root = fileURLToPath(new URL('../dist/', import.meta.url))
+const tap = process.argv.includes('--tap')
+const root = fileURLToPath(new URL(tap ? '../output/tap-h5/' : '../dist/', import.meta.url))
 const logFile = fileURLToPath(new URL('../启动日志.log', import.meta.url))
 const noOpen = process.argv.includes('--no-open')
-const port = 5188
+const port = tap ? 5196 : 5188
 const url = 'http://127.0.0.1:' + port + '/'
 const log = (message) => {
   console.log(message)
@@ -27,12 +28,13 @@ const mime = {
 }
 for (const name of [
   'index.html',
+  ...(tap ? [] : ['mobile/Host.glb', 'mobile/hollow.mp3']),
   'assets/Host.glb',
   'assets/Patient.glb',
   'assets/Warden.glb',
   'assets/Orderly.glb',
   'assets/Veil.glb',
-  'assets/hollow.ogg',
+  tap ? 'assets/hollow.mp3' : 'assets/hollow.ogg',
   'assets/wheelchair_01.glb',
   'assets/iv-fluid-bag.glb',
   'assets/iv-infusion-pump.glb',
@@ -45,7 +47,7 @@ for (const name of [
   'credits.txt',
 ]) {
   if (!existsSync(path.join(root, name))) {
-    log('缺少运行资源 ' + name + '，请在项目目录执行 npm run build')
+    log('缺少运行资源 ' + name + '，请在项目目录执行 npm run ' + (tap ? 'package:tap' : 'build'))
     process.exit(1)
   }
 }
@@ -69,7 +71,7 @@ const server = http.createServer((req, res) => {
     return
   }
   const name = pathname === '/' ? 'index.html' : pathname.slice(1)
-  if (!/^(?:assets\/)?[a-zA-Z0-9_-]+\.[a-zA-Z0-9]+$/.test(name)) return fail(404)
+  if (!/^(?:(?:assets|mobile)\/)?[a-zA-Z0-9_-]+\.[a-zA-Z0-9]+$/.test(name)) return fail(404)
   const f = path.join(root, name),
     type = mime[path.extname(f)]
   const info = statSync(f, { throwIfNoEntry: false })
@@ -98,7 +100,7 @@ server.on('error', async (err) => {
       if ((await r.text()) === 'after-awakening-prison:1') {
         const active = await fetch(url, { redirect: 'error', signal: AbortSignal.timeout(1900) })
         if (!active.ok || (await active.text()) !== readFileSync(path.join(root, 'index.html'), 'utf8')) {
-          log('5188 端口正在运行其他版本。请先关闭旧版启动窗口，再重新启动。')
+          log(port + ' 端口正在运行其他版本。请先关闭旧版启动窗口，再重新启动。')
           process.exitCode = 1
           return
         }
@@ -107,7 +109,7 @@ server.on('error', async (err) => {
       }
     } catch {}
   }
-  log('启动失败 ' + err.message + '。请检查本机 5188 端口占用。')
+  log('启动失败 ' + err.message + '。请检查本机 ' + port + ' 端口占用。')
   process.exitCode = 1
 })
 server.listen(port, '127.0.0.1', () => {

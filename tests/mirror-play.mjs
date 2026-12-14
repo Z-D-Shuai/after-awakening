@@ -179,6 +179,7 @@ try {
   // Let the normal asynchronous texture batches run while the new page boots.
   await p.clock.resume()
   await p.reload()
+  await p.locator('[data-mode="desktop"]').click()
   await p.locator('[data-do=load]').waitFor({ timeout: 32000 })
   await p.clock.pauseAt(new Date(await p.evaluate(() => Date.now() + 1200)))
   await click('load')

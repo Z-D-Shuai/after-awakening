@@ -1,4 +1,5 @@
 import './ward.css'
+import { touch, guidance } from './device'
 import { beds, pad, wardName, tuning } from '../game/wardPlan'
 import { clamp } from '../game/config'
 import type { Hospital } from '../game/hospital'
@@ -79,10 +80,10 @@ export class WardHud {
       opening = medical && g.time < 3.36
     const msg =
       st === 'death' && g.time > 1.49
-        ? (g.cause === 'body' ? '遗体抓住了你' : g.cause === 'jam' ? '门被撞开了' : '水下的东西听见了你') +
+        ? (g.cause === 'body' ? '被困在水中' : g.cause === 'jam' ? '门被撞开了' : '水下的东西听见了你') +
           '　·　' +
           zh.fail
-        : g.hint
+        : guidance(g.hint)
     const signature = [
       st,
       g.action,
@@ -117,9 +118,9 @@ export class WardHud {
           '<div class="digitKeys">' +
           keys +
           '</div><span>' +
-          (g.wrong > 0 ? '校验失败，请重新输入' : '数字键输入　回车确认') +
+          (g.wrong > 0 ? '校验失败，请重新输入' : touch ? '按床号顺序输入' : '数字键输入　回车确认') +
           '</span>' +
-          '<div class="meter urgent"><i></i></div><small><b class="seconds"></b>　<kbd>E</kbd>撤回并保留输入</small></section>'
+          '<div class="meter urgent"><i></i></div><small><b class="seconds"></b>　' + (touch ? '撤回可保留输入' : '<kbd>E</kbd>撤回并保留输入') + '</small></section>'
       } else if (g.action || msg) {
         html +=
           '<div id="prompt">' +

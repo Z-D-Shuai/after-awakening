@@ -1,3 +1,4 @@
+import { compactAssets, mobile } from '../game/profile'
 import * as T from 'three'
 import { mergeGeometries, mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { random } from '../game/config.ts'
@@ -135,7 +136,7 @@ export async function materials() {
   ) => {
     const [map, normalMap, roughnessMap] = await Promise.all(
       ['c', 'n', 'r'].map(async (l) => {
-        const t = await loader.loadAsync('./assets/' + id + l + '.jpg')
+        const t = await loader.loadAsync(compactAssets + id + l + '.jpg')
         t.wrapS = t.wrapT = T.RepeatWrapping
         t.anisotropy = 4
         if (l === 'c') t.colorSpace = T.SRGBColorSpace
@@ -240,7 +241,7 @@ export async function materials() {
     hazard,
     halo,
     shadow,
-    blood: [stain(0), stain(1), stain(3)],
+    blood: mobile ? Array.from({ length: 3 }, () => new T.MeshBasicMaterial({ visible: false })) : [stain(0), stain(1), stain(3)],
     grime: stain(2),
     black: solid(0x171a19, 0.88),
     steel: solid(0x716e60, 0.42, 0.7),
@@ -260,6 +261,7 @@ type M = T.Material
 export class Kit {
   parts = new Map<M, T.BufferGeometry[]>()
   add(g: T.BufferGeometry, m: M, x: number, y: number, z: number, rx = 0, ry = 0, rz = 0) {
+    if (!m.visible) return
     if (!this.parts.has(m)) this.parts.set(m, [])
     if (rx || ry || rz) g.applyMatrix4(new T.Matrix4().makeRotationFromEuler(new T.Euler(rx, ry, rz, 'YXZ')))
     g.translate(x, y, z)

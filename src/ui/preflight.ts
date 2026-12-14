@@ -57,12 +57,14 @@ export class Preflight {
       'beforeend',
       `
       <div class="beam"></div>
+      <button class="switch-mode" type="button">切换体验方式</button>
       <section tabindex="-1" aria-live="polite"></section>
       <footer><span>${zh.content}</span><div role="status"><span>正在载入游戏</span><progress aria-label="场景资源加载"></progress></div></footer>`,
     )
     this.section = this.root.querySelector('section')!
     this.status = this.root.querySelector('[role="status"] span')!
     this.meter = this.root.querySelector('progress')!
+    this.root.querySelector<HTMLButtonElement>('.switch-mode')!.onclick = () => location.reload()
     this.draw()
     if (this.step === 0) this.ambush = new Ambush(this.root)
     const options = { signal: this.abort.signal }

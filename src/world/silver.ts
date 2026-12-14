@@ -1,3 +1,4 @@
+import { mobile } from '../game/profile'
 import * as T from 'three'
 import { Reflector } from 'three/addons/objects/Reflector.js'
 import { reflectionLayer } from '../actors/clinger'
@@ -68,7 +69,8 @@ export class Silver {
     l.target.position.set(2.28, 1.39, 0)
     l.castShadow = true
     l.shadow.camera.layers.enable(reflectionLayer)
-    l.shadow.mapSize.set(1536, 1536)
+    const resolution = mobile ? 768 : 1536
+    l.shadow.mapSize.set(resolution, resolution)
     l.shadow.bias = -0.00019
     l.shadow.normalBias = 0.007
     l.shadow.radius = 1.6
@@ -114,7 +116,7 @@ export class Silver {
       cam.layers.set(0)
       cam.layers.enable(reflectionLayer)
       if (!hdr) target.texture.type = T.UnsignedByteType
-      const h = [600, 960, 1200][q]
+      const h = [Math.min(600, Math.round(690 / camera.aspect)), 960, 1200][q]
       target.setSize(Math.min(2304, Math.round(h * camera.aspect)), h)
     }
   }

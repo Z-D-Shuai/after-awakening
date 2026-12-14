@@ -13,6 +13,7 @@ if errorlevel 1 (
   goto fail
 )
 if not exist "dist\index.html" goto build
+if not exist "dist\mobile\Host.glb" goto build
 if not exist "dist\assets\Host.glb" goto build
 if not exist "dist\assets\Patient.glb" goto build
 if not exist "dist\assets\Warden.glb" goto build

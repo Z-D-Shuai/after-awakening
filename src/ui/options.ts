@@ -1,3 +1,5 @@
+import { mobile } from '../game/profile'
+import { touch } from './device'
 import { zh } from './text'
 import type { Settings } from '../game/config'
 import './options.css'
@@ -19,9 +21,9 @@ export function settingsSheet(s: Settings, full: string) {
         ${slider('effects', '音效')}
       </fieldset>
       <fieldset><legend>操作</legend>
-        ${slider('sensitivity', '鼠标灵敏度', 0.2, 2.5, 0.05)}
+        ${slider('sensitivity', touch ? '转向灵敏度' : '鼠标灵敏度', 0.2, 2.5, 0.05)}
         ${slider('shake', '镜头震动')}
-        ${toggle('assist', '长按 E 代替连按')}
+        ${toggle('assist', touch ? '长按代替连点' : '长按 E 代替连按')}
       </fieldset>
       <fieldset><legend>画面</legend>
         ${slider('brightness', '亮度', 0.65, 1.65, 0.05)}
@@ -31,7 +33,7 @@ export function settingsSheet(s: Settings, full: string) {
       </fieldset>
       <fieldset><legend>辅助</legend>
         ${toggle('noFlash', '减少闪烁')}
-        ${toggle('lowBlood', '降低血腥表现')}
+        ${mobile ? '' : toggle('lowBlood', '降低血腥表现')}
         <button data-do="controls">操作说明</button>
       </fieldset>
     </div>
@@ -47,6 +49,11 @@ export function controlSheet() {
   const group = (title: string, items: string[][]) => `<fieldset><legend>${title}</legend>
     ${items.map(([key, description]) => `<div><kbd>${key}</kbd>${description}</div>`).join('')}
   </fieldset>`
+  if (touch) return `<section class="sheet"><h2>触控操作</h2>
+    <div class="groups">
+      ${group('移动与观察', [['左摇杆','轻推行走，推到底奔跑'],['滑动画面','转动视角'],['转身','快速回头'],['跳跃','越过障碍或上岸']])}
+      ${group('互动与解谜', [['互动','对准物品后轻点'],['抵门、挣脱','按提示长按或连点'],['面板','直接点选瓷钮、数字和印记'],['记录','按住查看床号'],['线索','切换镜厅提示']])}
+    </div><div class="actions"><button data-do="back">返回</button></div></section>`
   return `<section class="sheet">
     <h2>操作说明</h2>
     <div class="groups">

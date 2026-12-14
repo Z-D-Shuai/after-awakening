@@ -1,21 +1,20 @@
+import { mobile } from '../game/profile'
 import { clamp, random } from '../game/config'
 
 // Coordinates in the original painting. The light and reflections stay
 // registered with the objects even where narrow windows crop the painting.
 const width = 1672,
   height = 941
-const candles = [
-  [1592, 515],
-  [1531, 577],
-  [1644, 586],
-  [1465, 719],
-  [1423, 760],
+const candles = mobile ? [[1437, 235]] : [
+  [1592, 515], [1531, 577], [1644, 586], [1465, 719], [1423, 760],
 ]
-// Object centres and hit radii for the bars, the figure in the water and the mirror.
-const clues = [
-  [615, 277, 101, 166],
-  [887, 615, 139, 208],
-  [1544, 332, 111, 194],
+// Bed rail, infusion bag and the red light in the corridor painting.
+const clues = mobile ? [
+  [234, 430, 118, 166],
+  [362, 259, 58, 102],
+  [1437, 235, 100, 125],
+] : [
+  [615, 277, 101, 166], [887, 615, 139, 208], [1544, 332, 111, 194],
 ]
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 
@@ -67,7 +66,7 @@ export class Lamplight {
 
   draw(now: number) {
     const c = this.ctx
-    if (!c || (this.last && (reduced.matches || now - this.last < 32))) return
+    if (!c || (this.last && (reduced.matches || now - this.last < (this.steady ? 80 : 40)))) return
     const dt = this.last ? now - this.last : 33
     this.last = now
     const t = reduced.matches ? 0 : now / 1000

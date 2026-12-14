@@ -1,3 +1,4 @@
+import { touch } from './device'
 import { clamp } from '../game/config'
 import { glyphs, mirrorName } from '../game/mirrorPlan'
 import type { Mirror } from '../game/mirror'
@@ -12,10 +13,11 @@ const grid = glyphs
   .join('')
 const panel = `<section id="seal"><header>留 观　／　017</header><h2>在镜上留下印记</h2>
 <div class="marks">${grid}</div>
-<p>数字键选择，回车确认</p>
-<footer><button data-mark="cancel">Q　收手</button><button data-mark="confirm" disabled>确认刻印</button></footer></section><span id="tip"></span>`
+<p>${touch ? '轻点印记后确认' : '数字键选择，回车确认'}</p>
+<footer><button data-mark="cancel">${touch ? '' : 'Q　'}收手</button><button data-mark="confirm" disabled>确认刻印</button></footer></section><span id="tip"></span>`
 
 export class MirrorHud {
+  last = ''
   hud: HTMLElement
   x = 0
   y = 0
@@ -55,6 +57,7 @@ export class MirrorHud {
     const hud = this.hud
     if (hud.dataset.stage !== g.stage) hud.dataset.stage = g.stage
     if (g.stage === 'inscribe') {
+      this.last = ''
       if (!hud.querySelector('#seal')) {
         hud.innerHTML = panel
         this.x = innerWidth * 0.5
@@ -72,6 +75,7 @@ export class MirrorHud {
     }
     let html = ''
     if (g.stage === 'stir') {
+      this.last = ''
       if (!hud.querySelector('.chapter-title')) hud.innerHTML = chapterTitle('第三章', mirrorName)
       fadeTitle(hud, g.time, 3)
       return
@@ -108,14 +112,14 @@ export class MirrorHud {
         g.hint || dual || g.pane > 0 || g.age - g.lampsChanged < 5 || g.age < 11 || g.z < 4 || g.age % 22 < 6
       const msg = warn
         ? zh.offline
-        : !locked
+        : !locked && !touch
           ? zh.locked
-          : [show ? instruction : '', action || (!show ? '<kbd>H</kbd>查看线索' : '')]
+          : [show ? instruction : '', action || (!touch && !show ? '<kbd>H</kbd>查看线索' : '')]
               .filter(Boolean)
               .join('<br>')
       if (msg) html += '<div id="prompt">' + msg + '</div>'
     }
     if (g.stage === 'death' && g.time > 1.45) html = '<div id="prompt">' + zh.fail + '</div>'
-    if (hud.innerHTML !== html) hud.innerHTML = html
+    if (this.last !== html) hud.innerHTML = this.last = html
   }
 }

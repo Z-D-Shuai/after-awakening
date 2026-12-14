@@ -53,6 +53,7 @@ const write = async (data) => {
   }
   await p.evaluate(([key, data]) => localStorage.setItem(key, JSON.stringify(data)), [wardSave, data])
   await p.reload()
+  await p.locator('[data-mode="desktop"]').click()
   await p.locator('[data-do="chapters"]').click()
   await p.locator('[data-do="ward"]').click({ timeout: 30000 })
 }
@@ -141,6 +142,7 @@ try {
     report.firstPart = await p.evaluate(readMix)
     report.firstFrames = await p.evaluate(() => window.durations)
     await p.reload()
+    await p.locator('[data-mode="desktop"]').click()
     await el('继续游戏').click()
     await stage('ward', 22000)
     assert.equal((await save()).removed, 255)

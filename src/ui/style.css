@@ -57,7 +57,7 @@ body {
 #panel.end {
   background:
     linear-gradient(90deg, #050807fa 16%, #020404de 65%, #060808b3),
-    #050908 url('/assets/portrait.jpg') right center / cover;
+    #050908 var(--cover, url('/assets/corridor.jpg')) right center / cover;
 }
 #panel.pause {
   background: linear-gradient(90deg, #020404f7 0%, #040605c7 29%, #0203032b 76%, #02030366);
@@ -460,4 +460,19 @@ kbd {
 }
 .meter.urgent i {
   background: #ff935e;
+}
+
+:root[data-experience='desktop'] {
+  --cover: url('/assets/portrait.jpg');
+}
+.switch-mode {
+  position: fixed;
+  top: max(10px, env(safe-area-inset-top));
+  right: max(3vw, env(safe-area-inset-right));
+  padding: 12px;
+  font: clamp(14px, 1.05vw, 22px)/1.5 var(--serif);
+  letter-spacing: 0.12em;
+  color: #ded4c3;
+  text-shadow: 0 1px 4px black, 0 1px 8px black;
+  z-index: 2;
 }

@@ -1,3 +1,6 @@
+import { mobile } from '../game/profile'
+import { mirrorFov } from '../game/mirrorPlan'
+import { touch } from '../ui/device'
 import * as T from 'three'
 import { Interlock } from './interlock'
 import { materials } from './craft'
@@ -29,7 +32,7 @@ export class View {
   ) {
     this.render = new T.WebGLRenderer({
       canvas,
-      antialias: true,
+      antialias: !touch,
       powerPreference: 'high-performance',
       alpha: false,
     })
@@ -49,13 +52,13 @@ export class View {
     const [people, m, props] = await Promise.all([castAssets(preview), materials(), wardAssets()])
     // Upload hidden actors and props during loading, before their first close-up.
     const textures = new Set<T.Texture>()
-    for (const model of [...people, ...props])
+    for (const model of [...(mobile ? [people[1]] : people), ...props])
       model.traverse((obj) => {
         if (!(obj instanceof T.Mesh)) return
         for (const mat of Array.isArray(obj.material) ? obj.material : [obj.material])
           for (const map of Object.values(mat)) if (map instanceof T.Texture) textures.add(map)
       })
-    // Give input and the flashlight a chance to paint between GPU upload batches.
+    // Give input and the menu a chance to paint between GPU upload batches.
     const yieldToInput = () => new Promise<void>((resolve) => setTimeout(resolve, 0))
     let start = performance.now()
     for (const map of textures) {
@@ -81,9 +84,21 @@ export class View {
     const r = this.render,
       c = this.eye,
       s = this.g.settings
+    if (!innerWidth || !innerHeight) return
     c.aspect = innerWidth / innerHeight
-    r.setPixelRatio(Math.min(devicePixelRatio, 1.5) * s.resolution * (s.quality === 0 ? 0.75 : 1))
-    r.setSize(innerWidth, innerHeight)
+    const pixels = [480000, 720000, 1080000][s.quality]
+    const ratio = touch
+      ? Math.min(devicePixelRatio, 1.5, Math.sqrt(pixels / (innerWidth * innerHeight)))
+      : Math.min(devicePixelRatio, 1.5) * (s.quality === 0 ? 0.75 : 1)
+    const dpr = ratio * s.resolution
+    const canvas = r.domElement
+    if (
+      r.getPixelRatio() !== dpr ||
+      canvas.width !== Math.floor(innerWidth * dpr) ||
+      canvas.height !== Math.floor(innerHeight * dpr)
+    ) {
+      r.setDrawingBufferSize(innerWidth, innerHeight, dpr)
+    }
     this.film.resize(r.domElement.width, r.domElement.height, s.quality)
     c.updateProjectionMatrix()
   }
@@ -166,7 +181,7 @@ export class View {
       0.016 * walk * Math.sin(g.stride) + 0.048 * shock * Math.sin(43 * t),
       'YXZ',
     )
-    c.fov = s.fov - (g.stage === 'release' ? 21 * smooth(g.time / 4.8) : 0)
+    c.fov = mirrorFov(g) - (g.stage === 'release' ? 21 * smooth(g.time / 4.8) : 0)
     c.updateProjectionMatrix()
     c.updateMatrixWorld(true)
     silver.configure(c, s.quality, this.render.extensions.has('EXT_color_buffer_float'))

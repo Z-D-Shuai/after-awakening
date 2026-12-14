@@ -32,7 +32,7 @@ export const zh = {
   restart: '从头开始？',
   confirm: '将覆盖第一章的检查点。其他章节的存档保留。',
   end: '门后，再次传来心跳。',
-  fallback: '请使用支持 WebGL 2 的桌面浏览器，开启硬件加速后重试。',
+  fallback: '请使用支持 WebGL 2 的浏览器，开启硬件加速后重试。',
 }
 const wear =
   '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="scar" x="-14%" width="130%" y="-24%" height="152%"><feTurbulence type="fractalNoise" baseFrequency=".49 .19" numOctaves="3" seed="3" result="grain"/><feDisplacementMap in="SourceGraphic" in2="grain" scale="3.4" xChannelSelector="R" yChannelSelector="G" result="chalk"/><feColorMatrix in="grain" type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 3 2 2 0 -2.2" result="grainMask"/><feComposite in="chalk" operator="in" in2="grainMask"/></filter></svg>'

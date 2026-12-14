@@ -1,6 +1,15 @@
-# 桌面版验证记录
+# 电脑与手机版验证记录
 
 [返回首页](../README.md) · [制作手记](MAKING_OF.md)
+
+## 0.7.0 统一入口
+
+Windows 桌面 Chrome 验证了键鼠入场、三章入口、续玩与横竖屏触控。手机模拟使用 812 × 375、390 × 844，覆盖第一章摇杆与配电、第二章门禁及[追逐镜头](screens/mobile-closeup.jpg)、第三章刻印与结局。测试使用受控时钟和部分预置检查点。实际手机发热、帧率与平台兼容性待复核。
+
+- `npm test` 运行 46 项逻辑测试。`npm run build` 包含 69 项手机压缩资源校验。
+- 启动游戏后用 `npm run test:experience` 检查两种模式、切换、设置隔离及共享进度。`node tests/title.mjs` 检查电脑端。
+- `npm run test:touch` 对 dist 独立启动临时子路径服务，模拟多点触控，检查 43 段音频解码与资源路径。
+- 独立 H5 入口沿用原有设备检测，直接进入主菜单。仅构建此包时另需本机 Chrome、Python 3 及 FFmpeg（设置 FFMPEG_PATH 或使用 imageio_ffmpeg）。运行 `npm run package:tap` 后用 `npm run test:touch -- --tap` 复测。
 
 ## 首次公开快照
 

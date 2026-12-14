@@ -106,15 +106,18 @@ export function projectShadow(p: Point) {
   const f = lamp.z / (lamp.z - p.z)
   return { x: lamp.x + (p.x - lamp.x) * f, y: lamp.y + (p.y - lamp.y) * f, z: 0 }
 }
-// Project each head through the actual silver plane and from the suspended
-// light onto the clear plaster. Test both against the camera frustum.
+export function mirrorFov(g: Eye) {
+  // A narrow screen must still frame both puzzle clues in the same view.
+  return Math.max(g.settings.fov, 360 / Math.PI * Math.atan(0.96 / g.aspect))
+}
+// Project both heads through the mirror and onto the plaster.
 export function survey(g: Eye) {
   const c = Math.cos(g.yaw),
     s = Math.sin(g.yaw),
     a = Math.cos(g.pitch),
     b = Math.sin(g.pitch)
   const eye = g.y + g.height,
-    h = Math.tan((g.settings.fov * Math.PI) / 360)
+    h = Math.tan((mirrorFov(g) * Math.PI) / 360)
   function inside(p: Point, r: number) {
     const dx = p.x - g.x,
       dz = p.z - g.z,

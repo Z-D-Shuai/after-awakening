@@ -1,10 +1,11 @@
+import { mobile } from '../game/profile'
 import * as T from 'three'
 import { Reflector } from 'three/examples/jsm/objects/Reflector.js'
 import { paint, type Palette } from './craft'
 import { water, wardCenter, wardDepth, portal, platforms, solidBlocks } from '../game/wardPlan'
 
 import type { Ripple } from '../game/drowner'
-const count = 14
+const count = mobile ? 8 : 14
 const vertexShader = `
 uniform mat4 textureMatrix;
 uniform float t;
@@ -19,7 +20,7 @@ void main(){
 }`
 const fragmentShader = `
 uniform sampler2D tDiffuse, normalTex, shore;
-uniform float t,muted;
+uniform float t,muted,quick;
 uniform vec4 waves[${count}];
 varying vec4 mirror;
 varying vec3 world;
@@ -46,12 +47,14 @@ void main(){
   vec3 n=normalize(vec3(shift.x,1.,shift.y));
   float fres=pow(1.-max(dot(n,v),0.),3.);
   vec2 uv=mirror.xy/mirror.w+shift*vec2(.064,.11);
-  vec3 reflection=texture2D(tDiffuse,clamp(uv,.001,.999)).rgb;
+  vec3 reflection=quick>.5
+    ? vec3(.045,.071,.082)*(.76+.42*sin(p.x*2.+shift.y*8.)+.23*cos(p.y*1.7+shift.x*7.))
+    : texture2D(tDiffuse,clamp(uv,.001,.999)).rgb;
   float swirl=.5+.29*sin(p.x*1.67+grain.x*7.+p.y+.42*t)+.16*sin(p.y*.54-p.x*.8);
   vec3 red=mix(vec3(.016,.0015,.001),vec3(.082,.009,.004),swirl);
-  vec3 base=mix(red,vec3(.038,.027,.016),muted);
+  vec3 base=mix(red,vec3(${mobile ? '.018,.036,.039' : '.038,.027,.016'}),muted);
   vec3 col=base*(.43+.52*edge)+reflection*(.25+.54*fres)*(.57+.43*edge);
-  col+=vec3(.34,.21,.14)*crest+vec3(.074,.034,.012)*smoothstep(.07,.26,length(shift));
+  col+=vec3(${mobile ? '.21,.31,.34' : '.34,.21,.14'})*crest+vec3(.074,.034,.012)*smoothstep(.07,.26,length(shift));
   col=mix(col,vec3(.016,.028,.03),smoothstep(9.,32.,dist)*.92);
   gl_FragColor=vec4(col,1.);
   #include <tonemapping_fragment>
@@ -62,11 +65,11 @@ export class Blood {
   rings = Array.from({ length: count }, () => new T.Vector4(0, 0, 0, 0))
   spray = new T.InstancedMesh(
     new T.SphereGeometry(1, 5, 4),
-    new T.MeshStandardMaterial({ color: 0x873222, roughness: 0.19 }),
+    new T.MeshStandardMaterial({ color: mobile ? 0x608386 : 0x873222, roughness: 0.19 }),
     count * 18,
   )
   constructor(scene: T.Scene, m: Palette) {
-    const plane = (this.plane = new Reflector(new T.PlaneGeometry(27, wardDepth, 148, 292), {
+    const plane = (this.plane = new Reflector(new T.PlaneGeometry(27, wardDepth, mobile ? 74 : 148, mobile ? 146 : 292), {
       textureWidth: 640,
       textureHeight: 384,
       multisample: 0,
@@ -89,12 +92,21 @@ export class Blood {
       ctx.strokeStyle = '#333'
       ctx.strokeRect(-13.5, portal, 27, wardDepth)
     })
+    const reflect = plane.onBeforeRender.bind(plane)
+    plane.onBeforeRender = (...args) => {
+      const [renderer] = args
+      if (mat.uniforms.quick.value) return
+      if (!renderer.extensions.has('EXT_color_buffer_float'))
+        plane.getRenderTarget().texture.type = T.UnsignedByteType
+      reflect(...args)
+    }
     const mat = plane.material as T.ShaderMaterial
     mat.vertexShader = vertexShader
     mat.fragmentShader = fragmentShader
     Object.assign(mat.uniforms, {
       t: { value: 0 },
       muted: { value: 0 },
+      quick: { value: 0 },
       waves: { value: this.rings },
       normalTex: { value: m.floor.normalMap },
       shore: { value: map },
@@ -104,6 +116,7 @@ export class Blood {
   }
   update(t: number, waves: Ripple[], low: boolean, quality: number) {
     const mat = this.plane.material as T.ShaderMaterial
+    mat.uniforms.quick.value = +(mobile && quality === 0)
     mat.uniforms.t.value = t
     mat.uniforms.muted.value = +low
     const size = [320, 576, 864][quality]

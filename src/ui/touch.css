@@ -1,0 +1,322 @@
+.touch {
+  --left: max(18px, env(safe-area-inset-left));
+  --right: max(18px, env(safe-area-inset-right));
+  --bottom: max(16px, env(safe-area-inset-bottom));
+  --top: max(10px, env(safe-area-inset-top));
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  overscroll-behavior: none;
+}
+.touch #screen,
+#touchpad,
+#touchpad *,
+.touch #hud {
+  touch-action: none;
+}
+.touch #panel {
+  padding: var(--top) max(6vw, var(--right)) var(--bottom) max(8vw, 47px, var(--left));
+}
+.touch #panel button {
+  touch-action: manipulation;
+  min-height: 42px;
+}
+.no-full [data-do='full'] {
+  display: none !important;
+}
+.touch #panel .full {
+  right: var(--right);
+  bottom: var(--bottom);
+}
+.touch #panel .sheet {
+  --line: 44px;
+}
+.touch #panel .sheet .actions {
+  position: sticky;
+  bottom: 0;
+  background: linear-gradient(180deg, transparent, #070e0ef5 24%);
+  padding-top: 14px;
+  z-index: 1;
+}
+.touch #panel .sheet :is(input, select, button) {
+  scroll-margin-block: 65px;
+}
+.touch #panel .sheet .actions button {
+  scroll-margin: 0;
+}
+.touch #panel .setrow {
+  gap: 0.5em;
+  grid-template-columns: 5.25em minmax(0, 1fr) 3.1em;
+}
+.touch #panel .setrow select {
+  min-height: 36px;
+}
+.touch #panel .homeSection nav button {
+  padding-inline: 0.2em;
+}
+.touch #panel .setrow input {
+  height: 40px;
+}
+.touch .paused p {
+  margin-bottom: 3vh;
+}
+.touch #panel .actions {
+  gap: 6px 22px;
+}
+.touch .portrait {
+  filter: saturate(0.55);
+}
+.touch .portrait::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #020807f7, transparent 36%);
+}
+#touchpad {
+  position: fixed;
+  inset: var(--top) var(--right) var(--bottom) var(--left);
+  pointer-events: none;
+  z-index: 4;
+  --pad: clamp(106px, 30vmin, 146px);
+  --key: clamp(52px, 14vmin, 68px);
+}
+#touchpad button,
+#stick {
+  pointer-events: auto;
+  position: absolute;
+  display: grid;
+  place-items: center;
+  color: #f6f2e4;
+  font: 15px var(--serif);
+  background: #0b1211a1;
+  border: 1px solid #ebdfc279;
+  box-shadow:
+    0 2px 12px #0005,
+    inset 0 0 0 3px #0b111250;
+  width: var(--key);
+  height: var(--key);
+  border-radius: 50%;
+  text-shadow: 0 1px 4px #000;
+}
+#touchpad .tools {
+  display: flex;
+  gap: 10px;
+}
+#touchpad .tools button {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  font-size: 14px;
+}
+#touchpad [data-code='Space'] {
+  bottom: 3px;
+  right: calc(var(--key) * 1.62);
+}
+#touchpad [data-code='KeyQ'] {
+  bottom: calc(var(--key) * 1.65);
+  right: 0;
+}
+#touchpad #use {
+  bottom: 6px;
+  right: 3px;
+  width: calc(var(--key) * 1.35);
+  height: calc(var(--key) * 1.35);
+  font-size: 17px;
+  color: #ffe5b5;
+  border-color: #e8c28f;
+  background: #282017cb;
+  outline: 1px solid #e1bb8661;
+  outline-offset: -6px;
+}
+#touchpad #use.urgent {
+  background: #672d1ee0;
+}
+#touchpad button.held,
+#touchpad #use.held,
+#touchpad button:active {
+  color: #181815;
+  background: #f0d6a6de;
+  text-shadow: none;
+}
+#stick {
+  left: 10px;
+  bottom: 5px;
+  width: var(--pad);
+  height: var(--pad);
+  background: radial-gradient(circle, transparent 25%, #0e141477 60%);
+  border-color: #eee3cc59;
+}
+#stick::before {
+  content: '';
+  position: absolute;
+  inset: 8%;
+  border: 1px dashed #e0d4b45e;
+  border-radius: 50%;
+}
+#stick i {
+  width: 41%;
+  height: 41%;
+  border: 1px solid #fff6df99;
+  background: #d1cab164;
+  border-radius: 50%;
+  transform: var(--offset);
+}
+#stick.running i {
+  background: #f6d399bd;
+}
+.touch #prompt {
+  max-width: min(55vw, calc(100vw - 330px));
+  font-size: clamp(14px, 3.6vmin, 18px);
+  margin-bottom: calc(4vh + var(--bottom));
+  line-height: 1.5;
+}
+.touch #prompt kbd,
+.touch .entry kbd {
+  display: none;
+}
+.touch #hud .entry {
+  max-width: min(64vw, 33em);
+  max-height: 88vh;
+}
+.touch #hud .entry p {
+  line-height: 1.55;
+  margin: 0.7em auto;
+}
+.touch #hud .entry b:last-child {
+  padding-top: 0.45em;
+}
+.touch #hud .connection {
+  left: calc(var(--left) + 58px);
+  top: calc(var(--top) + 14px);
+}
+.touch #seal {
+  width: min(75vw, 65vh);
+  padding: 3vh;
+}
+.touch #seal h2 {
+  font-size: 18px;
+  margin: 1vh 0 2vh;
+}
+.touch #seal footer {
+  margin-top: 2vh;
+}
+.touch #seal footer button {
+  min-height: 42px;
+}
+.touch #seal p {
+  display: none;
+}
+.touch #hud .slip {
+  left: max(12vw, 80px);
+  padding: 1em;
+  width: min(29vw, 220px);
+}
+.touch #hud .pinPanel {
+  right: max(17vw, 106px);
+  width: min(37vw, 260px);
+  padding: 0.7em 1.2em;
+}
+.touch .pinPanel output {
+  margin: 0.17em auto;
+  line-height: 1.4;
+}
+.touch .digitKeys {
+  margin: 0.45em 0;
+  gap: 4px;
+}
+.touch .digitKeys b {
+  height: clamp(38px, 11vh, 52px);
+  font-size: 17px;
+}
+.touch .pinPanel small {
+  font-size: 12px;
+}
+.touch #hud .meter {
+  max-width: 100%;
+}
+@media (max-height: 400px) {
+  .touch #panel.home .brand {
+    margin-bottom: 2vh;
+    font-size: 12vh;
+  }
+  .touch #panel.home button:disabled {
+    display: none;
+  }
+  .touch .chapter-list .whispers,
+  .touch #seal header,
+  .touch .pinHead {
+    display: none;
+  }
+  .touch #hud .slip strong {
+    line-height: 1.42;
+  }
+  .touch #seal {
+    width: 63vh;
+  }
+}
+@media (orientation: portrait) {
+  .touch #prompt {
+    max-width: 88vw;
+    margin-bottom: calc(var(--bottom) + 175px);
+  }
+  .touch #hud .entry {
+    max-width: 90vw;
+  }
+  .touch #hud .slip {
+    width: 64vw;
+    top: 28%;
+    left: 18%;
+    font-size: 12px;
+    padding: 0.5em 1em;
+  }
+  .touch #hud .slip strong {
+    line-height: 1.2;
+  }
+  .touch #hud .slip h3,
+  .touch #hud .slip div {
+    display: none;
+  }
+  .touch #hud .pinPanel {
+    top: 65%;
+    right: 18%;
+    width: 64vw;
+  }
+  .touch .digitKeys b {
+    height: clamp(39px, 6vh, 54px);
+  }
+  .touch #touchpad.reading #use {
+    width: 56px;
+    height: 56px;
+    right: 0;
+    font-size: 14px;
+  }
+  .touch #panel .chapter-list nav button {
+    font-size: 19px;
+    letter-spacing: 0.06em;
+  }
+  .touch #panel .chapter-list nav small {
+    margin-right: 0.8em;
+  }
+  .touch #panel .chapter-line {
+    margin-left: 0.6em;
+  }
+  .touch .stats {
+    gap: 1em;
+  }
+}
+@media (max-width: 620px) and (orientation: landscape) {
+  .touch #prompt {
+    max-width: 42vw;
+    font-size: 13px;
+  }
+  .touch #hud .entry {
+    max-width: 61vw;
+    padding: 10px 15px;
+  }
+  .touch #hud .slip {
+    left: 12vw;
+  }
+  .touch #hud .pinPanel {
+    right: 18vw;
+  }
+}

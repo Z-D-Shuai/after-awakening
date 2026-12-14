@@ -28,6 +28,7 @@ export class Mirror {
   time = 0
   age = 0
   held = new Set<string>()
+  stick = { forward: 0, right: 0, run: false }
   aspect = 16 / 9
   x = spawn.x
   z = spawn.z
@@ -224,10 +225,10 @@ export class Mirror {
       (down('ArrowDown') - down('ArrowUp')) * dt * 1.52,
     )
     if (!this.free) return
-    const f = down('KeyW') - down('KeyS'),
-      r = down('KeyD') - down('KeyA')
+    const f = this.stick.forward + down('KeyW') - down('KeyS'),
+      r = this.stick.right + down('KeyD') - down('KeyA')
     const rate =
-      (down('ShiftLeft') || down('ShiftRight') ? speed.run : speed.walk) / Math.max(1, Math.hypot(f, r))
+      (this.stick.run || down('ShiftLeft') || down('ShiftRight') ? speed.run : speed.walk) / Math.max(1, Math.hypot(f, r))
     const c = Math.cos(this.yaw),
       s = Math.sin(this.yaw),
       ease = 1 - Math.exp(-speed.acceleration * dt)

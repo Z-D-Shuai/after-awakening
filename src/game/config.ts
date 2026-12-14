@@ -96,9 +96,9 @@ export function store(key: string, data: unknown) {
     return false
   }
 }
-export function loadSettings() {
-  const s = read(prefs),
-    d = { ...defaults }
+export function loadSettings(key = prefs, base = defaults) {
+  const s = read(key),
+    d = { ...base }
   for (const [k, v] of Object.entries(d)) {
     const x = s?.[k]
     if (typeof x === typeof v && (typeof x === 'boolean' || (Number.isFinite(x) && x >= 0 && x < 120)))
@@ -110,5 +110,6 @@ export function loadSettings() {
   d.brightness = clamp(d.brightness, 0.65, 1.65)
   d.sensitivity = clamp(d.sensitivity, 0.15, 3)
   for (const key of ['master', 'effects', 'music', 'shake'] as const) d[key] = clamp(d[key])
+  if (base.lowBlood) d.lowBlood = true
   return d
 }

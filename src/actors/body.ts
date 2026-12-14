@@ -1,3 +1,4 @@
+import { compactAssets } from '../game/profile'
 import * as T from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js'
@@ -19,7 +20,7 @@ export async function castAssets(preview?: (model: T.Object3D) => void) {
   const ids = ['Host', 'Patient', 'Warden', 'Orderly', 'Veil']
   // Request the flashlight encounter first. Keep the campaign's template order.
   const first = preview ? [0, 2, 3, 4][Math.floor(Math.random() * 4)] : 0
-  const load = (id: string) => loader.loadAsync('./assets/' + id + '.glb').then((gltf) => gltf.scene)
+  const load = (id: string) => loader.loadAsync(compactAssets + id + '.glb').then((gltf) => gltf.scene)
   const early = load(ids[first]).then((model) => {
     preview?.(model)
     return model

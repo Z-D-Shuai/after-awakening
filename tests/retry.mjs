@@ -33,6 +33,7 @@ async function checkpoint(cp) {
   await button('返回主菜单').click()
   await p.evaluate(([s, d]) => localStorage.setItem(s, JSON.stringify(d)), [saves, { ...fresh(), cp }])
   await p.reload()
+  await p.locator('[data-mode="desktop"]').click()
   await button('继续游戏').click()
 }
 try {
@@ -41,6 +42,7 @@ try {
   await button('开始游戏').waitFor()
   await p.evaluate((s) => localStorage.setItem(s, '{invalid JSON...'), saves)
   await p.reload()
+  await p.locator('[data-mode="desktop"]').click()
   await button('开始游戏').waitFor()
   assert.ok(await button('继续游戏').isDisabled())
   check('损坏存档可启动')

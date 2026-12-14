@@ -1,3 +1,4 @@
+import { mobile } from '../game/profile'
 import * as T from 'three'
 import type { Palette } from '../world/craft'
 
@@ -7,8 +8,13 @@ export function costume(mesh: T.SkinnedMesh, m: Palette, tint: number, patient: 
   const mat = (mesh.material as T.MeshStandardMaterial).clone()
   const skin = patient && !!mat.map
   const cloth = patient && !skin
+  if (mobile && !patient) {
+    // Keep only the silhouettes and material grain on the figures.
+    mat.map = mat.normalMap = mat.roughnessMap = mat.metalnessMap = null
+    mat.color.setHex(0x626e6b)
+  }
   mat.color.multiply(new T.Color(tint))
-  mat.vertexColors = !!mesh.geometry.attributes.color
+  mat.vertexColors = (!mobile || patient) && !!mesh.geometry.attributes.color
   mat.metalness = 0
   mat.roughness = skin ? 0.6 : cloth ? 0.85 : 0.91
   if (cloth) {
@@ -48,7 +54,7 @@ export function costume(mesh: T.SkinnedMesh, m: Palette, tint: number, patient: 
             : ''
         }
         float factor = ${skin ? '.53' : cloth ? '.73' : '1.'};
-        diffuseColor.rgb*=mix(vec3(1.),vec3(.46,.135,.077),marks*factor);
+        diffuseColor.rgb*=mix(vec3(1.),vec3(${mobile ? '.33,.34,.31' : '.46,.135,.077'}),marks*factor);
         diffuseColor.rgb*=clamp(.46+.76*grain+.17*chip,.68,1.25);
         ${
           patient

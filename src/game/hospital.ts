@@ -73,6 +73,7 @@ export class Hospital {
   jumpBuffer = 0
   ground: Platform | undefined
   held = new Set<string>()
+  stick = { forward: 0, right: 0, run: false }
   impact = 0
   waves: Ripple[] = []
   foe = new Drowner()
@@ -416,9 +417,9 @@ export class Hospital {
   }
   move(dt: number) {
     const k = (s: string) => +this.held.has(s)
-    const f = k('KeyW') - k('KeyS'),
-      r = k('KeyD') - k('KeyA')
-    const run = k('ShiftLeft') || k('ShiftRight')
+    const f = this.stick.forward + k('KeyW') - k('KeyS'),
+      r = this.stick.right + k('KeyD') - k('KeyA')
+    const run = this.stick.run || k('ShiftLeft') || k('ShiftRight')
     const speed = (this.wet ? (run ? 3 : cfg.wade) : run ? cfg.run : cfg.walk) / Math.max(1, Math.hypot(f, r))
     const ease = 1 - Math.exp(-dt * (this.grounded ? 19 : 10))
     const sin = Math.sin(this.yaw),

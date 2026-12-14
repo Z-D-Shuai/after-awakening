@@ -26,6 +26,7 @@ export function cover(menu: Menu, full: string) {
       </nav>
     </section>
     <div class="whispers" aria-hidden="true">${names.map((name) => '<p>' + name + '</p>').join('')}</div>
+    ${import.meta.env.MODE === 'tap' ? '' : '<button class="switch-mode" data-do="mode">切换体验方式</button>'}
     <button class="full" aria-label="${full}" title="${full}" data-do="full">${frame}<span>${full}</span></button>`
 }
 

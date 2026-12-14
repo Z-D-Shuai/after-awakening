@@ -121,6 +121,7 @@ try {
   await shot('05-lunge')
   report.openingMix = await page.evaluate(readMix)
   await page.reload()
+  await page.locator('[data-mode="desktop"]').click()
   await el('继续游戏').click()
   await stage('explore')
   await k.press('q')

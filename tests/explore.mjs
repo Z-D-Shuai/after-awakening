@@ -31,6 +31,7 @@ try {
   await button('开始游戏').waitFor()
   await p.evaluate(([s, d]) => localStorage.setItem(s, JSON.stringify(d)), [saves, { ...fresh(), cp: 1 }])
   await p.reload()
+  await p.locator('[data-mode="desktop"]').click()
   await button('继续游戏').click()
   await p.locator('#hud[data-stage="explore"]').waitFor()
   await wait(600)

@@ -47,6 +47,7 @@ try {
       }
     }, reduced)
     await p.goto(url, { waitUntil: 'domcontentloaded' })
+    await p.locator('[data-mode="desktop"]').click()
     const layer = p.locator('.ambush')
     await p.locator('[data-phase=keys]').waitFor()
     const key = p.keyboard

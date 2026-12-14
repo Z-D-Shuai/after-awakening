@@ -1,3 +1,4 @@
+import { compactAssets } from '../game/profile'
 import * as T from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { B, obstacles, rows, random, smooth } from '../game/config'
@@ -9,7 +10,7 @@ import { Isolation } from './isolation'
 
 export async function wardAssets() {
   const loader = new GLTFLoader()
-  return Promise.all(assets.map(async (name) => (await loader.loadAsync('./assets/' + name + '.glb')).scene))
+  return Promise.all(assets.map(async (name) => (await loader.loadAsync(compactAssets + name + '.glb')).scene))
 }
 
 // Model clones share geometry and texture atlases. Whole bays are culled

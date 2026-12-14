@@ -1,3 +1,4 @@
+import { mobile, compactAssets } from '../game/profile'
 import { portal } from '../game/wardPlan'
 import { B, clamp, mix, random, smooth } from '../game/config'
 import type { Hospital } from '../game/hospital'
@@ -158,10 +159,12 @@ export class Mixer {
   private ready = false
   private disabled = false
   private spatial = true
+  private useHrtf = !mobile
   onUnavailable = () => {}
   preload() {
     for (const key of new Set([...names, ...ogg, ...wav])) {
-      const url = './assets/' + key + (wav.includes(key) ? '.wav' : ogg.includes(key) ? '.ogg' : '.mp3')
+      const ext = wav.includes(key) ? '.wav' : ogg.includes(key) ? '.ogg' : '.mp3'
+      const url = mobile && ext !== '.mp3' ? compactAssets + key + '.mp3' : './assets/' + key + ext
       this.raw.set(
         key,
         fetch(url)
@@ -306,7 +309,7 @@ export class Mixer {
     const volume = c.createGain(),
       source = c.createBufferSource(),
       bus = route(key)
-    volume.gain.value = gain
+    volume.gain.value = gain * (!mobile ? 1 : key === 'scream' || key === 'crack' ? 0.18 : key.startsWith('hit') ? 0.55 : 1)
     source.buffer = buf
     source.loop = loop
     source.playbackRate.value = rate
@@ -323,7 +326,7 @@ export class Mixer {
       pan.positionZ.value = z
       pan.refDistance = 2
       pan.rolloffFactor = 0.81
-      pan.panningModel = ['deep', 'fan', 'drip', 'seep', 'snarl', 'growl', 'exhale'].includes(key)
+      pan.panningModel = this.useHrtf && ['deep', 'fan', 'drip', 'seep', 'snarl', 'growl', 'exhale'].includes(key)
         ? 'HRTF'
         : 'equalpower'
       const filter = (v.filter = c.createBiquadFilter())

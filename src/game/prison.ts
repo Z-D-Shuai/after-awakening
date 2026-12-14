@@ -108,6 +108,7 @@ export class Prison {
   impact = 0
   breath = 0
   held = new Set<string>()
+  stick = { forward: 0, right: 0, run: false }
   q = 0
   warning = 0
   message = ''
@@ -382,9 +383,9 @@ export class Prison {
   }
   move(dt: number) {
     const key = (a: string) => Number(this.held.has(a))
-    const run = key('ShiftLeft') || key('ShiftRight')
-    const forward = key('KeyW') - key('KeyS'),
-      right = key('KeyD') - key('KeyA')
+    const run = this.stick.run || key('ShiftLeft') || key('ShiftRight')
+    const forward = this.stick.forward + key('KeyW') - key('KeyS'),
+      right = this.stick.right + key('KeyD') - key('KeyA')
     const yaw = this.yaw,
       s = Math.sin(yaw),
       c = Math.cos(yaw)

@@ -1,12 +1,15 @@
 {
   "name": "after-awakening",
   "private": true,
-  "version": "0.5.0",
+  "version": "0.7.0",
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "tsc --noEmit && vite build --base=./",
+    "build": "tsc --noEmit && vite build --base=./ && node scripts/mobile-assets.mjs",
     "preview": "vite preview --host 127.0.0.1",
+    "package:tap": "tsc --noEmit && vite build --base=./ --mode tap --outDir output/tap-h5 && node scripts/tap-pack.mjs",
+    "test:experience": "node tests/experience.mjs",
+    "test:touch": "node --experimental-strip-types tests/touch.mjs",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "test:e2e": "node tests/play.mjs",
     "test:retry": "node tests/retry.mjs",

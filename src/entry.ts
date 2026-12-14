@@ -1,21 +1,31 @@
 import './ui/style.css'
-import { Preflight } from './ui/preflight'
+import type { Preflight } from './ui/preflight'
 
 const loading = document.getElementById('loading')!
-const check = new Preflight()
-loading.hidden = true
+let check: Preflight | undefined
 
-// No dependency on the engine in the interactive entry bundle.
-const game = import('./main')
-const portrait = new Image()
-portrait.src = './assets/portrait.jpg'
-game
-  .then(({ start }) => start(check))
-  .catch((e) => {
-    console.error(e)
-    check.stop()
-    loading.hidden = false
-    loading.id = 'error'
-    loading.innerHTML = '场景资源载入失败。请检查连接或从启动脚本进入。<button>重新载入</button>'
-    loading.querySelector('button')!.onclick = () => location.reload()
-  })
+async function enter() {
+  const mode = import.meta.env.MODE === 'tap' ? 'tap' : await (await import('./ui/choose')).choose()
+  document.documentElement.dataset.experience = mode
+  if (import.meta.env.MODE !== 'tap' && mode === 'desktop') {
+    const { Preflight } = await import('./ui/preflight')
+    const hall = document.createElement('div')
+    hall.id = 'preflight'
+    hall.setAttribute('aria-label', '入场检查')
+    hall.innerHTML = '<img src="./assets/corridor.jpg" alt="" />'
+    document.body.append(hall)
+    check = new Preflight()
+    loading.hidden = true
+    new Image().src = './assets/portrait.jpg'
+  }
+  await (await import('./main')).start(check)
+}
+
+enter().catch((e) => {
+  console.error(e)
+  check?.stop()
+  loading.hidden = false
+  loading.id = 'error'
+  loading.innerHTML = '场景资源载入失败。请检查网络或设备图形支持后重试。<button>重新载入</button>'
+  loading.querySelector('button')!.onclick = () => location.reload()
+})

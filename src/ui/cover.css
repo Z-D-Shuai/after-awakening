@@ -14,7 +14,7 @@
   transform: translateX(-69%);
   z-index: -2;
   pointer-events: none;
-  background: center / 100% 100% url('/assets/portrait.jpg');
+  background: center / 100% 100% var(--cover, url('/assets/corridor.jpg'));
 }
 .lamplight {
   width: 100%;
@@ -33,7 +33,7 @@
 #panel.over-cover {
   background:
     linear-gradient(90deg, #020605fa 0%, #030605ea 42%, #050807a3),
-    #060a09 url('/assets/portrait.jpg') 69% center / cover no-repeat;
+    #060a09 var(--cover, url('/assets/corridor.jpg')) 69% center / cover no-repeat;
 }
 @media (min-aspect-ratio: 1672/941) {
   .portrait {

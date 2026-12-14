@@ -95,16 +95,17 @@
 #panel.end .finale h2 {
   margin-bottom: 2vh;
 }
+#panel.end .finale h2 small {
+  margin-left: 1.5em;
+  font: 1rem var(--serif);
+  letter-spacing: 0.12em;
+  color: #e5c194;
+  white-space: nowrap;
+}
 #panel.end .epilogue {
   color: #e8dbc1;
   font: 1.34rem/1.6 var(--serif);
   letter-spacing: 0.1em;
-}
-#panel.end .creator {
-  color: #e8dbc1;
-  font: 1rem/1.6 var(--serif);
-  letter-spacing: 0.14em;
-  margin: 0 0 2.7vh;
 }
 #panel.end .tally {
   font-size: 0.94rem;

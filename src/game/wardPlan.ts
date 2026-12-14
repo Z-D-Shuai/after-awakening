@@ -1,7 +1,8 @@
+import { mobile } from './profile.ts'
 import { random, validResult, type Result } from './config.ts'
 
 export const wardSave = 'after-awakening:hospital:v1'
-export const wardName = '血水医院'
+export const wardName = mobile ? '积水医院' : '血水医院'
 export const water = 0.4
 export const portal = -35
 export const wardDepth = 19 - portal,

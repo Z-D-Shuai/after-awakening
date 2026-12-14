@@ -158,7 +158,9 @@ export class Company {
         s = id % 2 ? 1 : -1,
         z = rows[i]
       const breakout = !menu && g.broken[i] >= 0 && s === breach[i]
-      b.node.visible = Math.abs(z - cz) < 24 && (menu || breakout || (i !== 0 && g.data.cp > 0))
+      // Low quality has no shadow pass. Skip skeletons well behind the camera.
+      const behind = g.settings.quality === 0 && !menu && (z - cz) * Math.cos(g.yaw) > 6
+      b.node.visible = !behind && Math.abs(z - cz) < 24 && (menu || breakout || (i !== 0 && g.data.cp > 0))
       if (!b.node.visible) continue
       const n = t + id * 147.64
       if (breakout) {
@@ -308,7 +310,7 @@ export class Company {
     for (const [i, b] of this.bodies.entries()) {
       const grabbing = i === 4
       const [x, z, yaw] = corpses[i] || [1.14, B - 2.11, 2.76]
-      b.node.visible = Math.abs(cz - z) < 16
+      b.node.visible = Math.abs(cz - z) < 16 && (menu || g.settings.quality !== 0 || (z - cz) * Math.cos(g.yaw) < 5)
       if (!b.node.visible) continue
       const p = !grabbing
         ? 0

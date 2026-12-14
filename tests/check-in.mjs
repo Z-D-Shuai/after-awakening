@@ -1,6 +1,7 @@
 // Use the same pre-game controls as a new player. Refreshes within this tab
 // resume the session without restarting the checks.
 export async function checkIn(page) {
+  await page.locator('[data-mode="desktop"]').click()
   const next = page.locator('#preflight .forward')
   await page.locator('[data-phase="keys"]').waitFor()
   for (const key of ['w', 'a', 's', 'd', 'e', 'q', 'f', 'h', 'Shift', 'Space', 'Tab', 'Escape'])

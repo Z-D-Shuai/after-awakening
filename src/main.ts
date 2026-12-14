@@ -1,15 +1,17 @@
+import type { Preflight } from './ui/preflight'
+import { Sighting } from './world/sighting'
 import { Hospital } from './game/hospital'
 import { Mirror } from './game/mirror'
 import { freshMirror, validMirror, mirrorName, mirrorSave } from './game/mirrorPlan'
 import { freshWard, validWard, wardName, wardSave } from './game/wardPlan'
 import { hitCell } from './ui/relay'
 import { DefaultLoadingManager } from 'three'
-import type { Preflight } from './ui/preflight'
-import { Sighting } from './world/sighting'
+import { touch, initialSettings, prefs } from './ui/device'
+import { TouchControls } from './ui/touch'
 import { View } from './world/view'
 import { Mixer } from './audio/sound'
 import { Prison, valid } from './game/prison'
-import { loadSettings, read, store, saves, clamp, type Result } from './game/config'
+import { read, store, saves, clamp, type Result } from './game/config'
 import { Menu } from './ui/menu'
 import { zh } from './ui/text'
 
@@ -25,16 +27,16 @@ function error(msg: string) {
   retry.onclick = () => location.reload()
   loading.append(retry)
 }
-export async function start(check: Preflight) {
+export async function start(check?: Preflight) {
   if (
     !window.WebGL2RenderingContext ||
-    !canvas.getContext('webgl2', { antialias: true, powerPreference: 'high-performance', alpha: false })
+    !canvas.getContext('webgl2', { antialias: !touch, powerPreference: 'high-performance', alpha: false })
   ) {
-    check.stop()
+    check?.stop()
     error(zh.fallback)
     return
   }
-  const g = new Prison(loadSettings()),
+  const g = new Prison(initialSettings()),
     menu = new Menu(g),
     audio = new Mixer()
   const view = new View(canvas, g)
@@ -59,10 +61,12 @@ export async function start(check: Preflight) {
     dead = false,
     wasLocked = false
   const reduced = matchMedia('(prefers-reduced-motion:reduce)').matches
-  if (reduced && !read('after-awakening:settings:v1'))
+  if (reduced && !read(prefs))
     Object.assign(g.settings, { noFlash: true, shake: 0.12 })
+  const controls = touch ? new TouchControls(menu, canvas, pause) : undefined
   function pause() {
     if (!menu.active) return
+    controls?.clear()
     menu.active = false
     active().held.clear()
     audio.pause()
@@ -71,6 +75,7 @@ export async function start(check: Preflight) {
     saveCurrent()
   }
   function capture() {
+    if (touch) return
     try {
       canvas.requestPointerLock()?.catch(() => {
         menu.locked = false
@@ -148,7 +153,7 @@ export async function start(check: Preflight) {
     active().turn(e.movementX * rate, e.movementY * rate)
   })
   document.addEventListener('keydown', (e) => {
-    if (e.ctrlKey || e.altKey || e.metaKey || dead) return
+    if (e.ctrlKey || e.altKey || e.metaKey || dead || preparing) return
     if (!menu.active) {
       if (!e.repeat) menu.navigate(e)
       return
@@ -184,12 +189,13 @@ export async function start(check: Preflight) {
   canvas.addEventListener('webglcontextlost', (e) => {
     e.preventDefault()
     dead = true
-    check.stop()
     pause()
+    check?.stop()
     error(zh.lost)
   })
   canvas.addEventListener('webglcontextrestored', () => location.reload())
   const reset = () => {
+    controls?.clear()
     active().held.clear()
     audio.clear()
     menu.active = false
@@ -219,13 +225,29 @@ export async function start(check: Preflight) {
               : g.fade,
     )
     menu.updateHUD()
-    if (menu.mirror) view.drawMirror(mirror)
-    else if (menu.ward) view.drawWard(hospital)
+    controls?.update()
+    if (menu.mirror) {
+      mirror.aspect = view.eye.aspect
+      view.drawMirror(mirror)
+    } else if (menu.ward) view.drawWard(hospital)
     else view.draw(false, clock)
   }
-  menu.play = (resume, load) => {
-    if (menu.active || dead) return
+  let ready = false
+  let preparing = false
+  menu.play = async (resume, load) => {
+    if (menu.active || preparing || dead) return
     try {
+      if (!ready) {
+        preparing = true
+        loading.hidden = false
+        menu.panel.inert = true
+        audio.start()
+        await scene
+        preparing = false
+        menu.panel.inert = false
+        if (dead) return
+        loading.hidden = true
+      }
       if (!resume) {
         menu.mirror = undefined
         menu.ward = undefined
@@ -326,22 +348,33 @@ export async function start(check: Preflight) {
     menu.warn = !store(mirrorSave, data) || !store(chapterKey, 3)
   }
   g.resetAudio = audio.clear
-  const previous = DefaultLoadingManager.onProgress
-  DefaultLoadingManager.onProgress = (_, done, total) => check.progress(done, total)
-  try {
-    const scene = view.load((model) => check.setVisitor(new Sighting(view.render, model, reduced)))
-    audio.preload()
-    await scene
-  } finally {
-    DefaultLoadingManager.onProgress = previous
+  if (!check) {
+    menu.open('home', true)
+    loading.hidden = true
   }
-  if (dead) return
-  // Warm the first scene once behind the checks. The title itself does not
-  // need a running prison render loop.
-  view.draw(true, 0)
-  await check.loaded()
-  if (dead) return
-  menu.open('home', true)
+  const previous = DefaultLoadingManager.onProgress
+  DefaultLoadingManager.onProgress = (_, done, total) => {
+    if (check) check.progress(done, total)
+    else if (!dead) loading.textContent = '正在准备场景　' + done + ' / ' + total
+  }
+  const scene = view
+    .load(check ? (model) => check.setVisitor(new Sighting(view.render, model, reduced)) : undefined)
+    .then(() => {
+      ready = true
+      document.body.dataset.ready = 'true'
+    })
+    .finally(() => {
+      DefaultLoadingManager.onProgress = previous
+    })
+  audio.preload()
+  if (check) {
+    await scene
+    if (dead) return
+    view.draw(true, 0)
+    await check.loaded()
+    if (dead) return
+    menu.open('home', true)
+  }
   function advance(now: number) {
     const delta = clamp((now - last) * 0.001, 0, 0.1)
     last = now
@@ -376,11 +409,19 @@ export async function start(check: Preflight) {
     }
   }
   let lastAnimation = performance.now()
+  // A 90/120 Hz phone should not render extra full scenes between 60 Hz deadlines.
+  let nextDraw = 0
   function frame(now: number) {
     if (dead) return
     try {
       lastAnimation = performance.now()
-      if (now >= last) advance(now)
+      if (now >= last && (!touch || !menu.active || now + 0.8 >= nextDraw)) {
+        if (touch && menu.active) {
+          const interval = 1000 / 60
+          nextDraw = (now - nextDraw >= interval ? now : nextDraw) + interval
+        } else nextDraw = 0
+        advance(now)
+      }
       requestAnimationFrame(frame)
     } catch (e) {
       stopWithError(e)
@@ -403,4 +444,5 @@ export async function start(check: Preflight) {
   }
   checkFrames()
   requestAnimationFrame(frame)
+  await scene
 }
