@@ -100,6 +100,12 @@
   font: 1.34rem/1.6 var(--serif);
   letter-spacing: 0.1em;
 }
+#panel.end .creator {
+  color: #e8dbc1;
+  font: 1rem/1.6 var(--serif);
+  letter-spacing: 0.14em;
+  margin: 0 0 2.7vh;
+}
 #panel.end .tally {
   font-size: 0.94rem;
   margin: 1.6vh 0 2.7vh;

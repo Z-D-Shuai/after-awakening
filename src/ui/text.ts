@@ -9,6 +9,7 @@ export const zh = {
   resume: '返回游戏',
   settings: '游戏设置',
   credits: '制作人员',
+  creator: '制作者　张大帅',
   main: '返回主菜单',
   back: '返回',
   reset: '恢复默认',

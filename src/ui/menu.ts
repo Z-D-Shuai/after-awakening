@@ -331,7 +331,7 @@ export class Menu {
           '　／　第三章　' +
           mirrorName +
           '</p>' +
-          '<p>游戏设计　项目原案<br>程序、美术整合、动作与声音设计　Codex</p><p>人体与骨骼基础　MakeHuman Community　CC0<br>环境材质　Poly Haven　CC0<br>角色与医院道具　Mint　CC0</p>' +
+          '<p>' + l.creator + '</p><p>人体与骨骼基础　MakeHuman Community　CC0<br>环境材质　Poly Haven　CC0<br>角色与医院道具　Mint　CC0</p>' +
           '<p>声音　Horror Sound Library · Little Robot Sound Factory<br>www.littlerobotsoundfactory.com　CC BY 3.0<br>Monster Sound Effects Pack · Ogrebane　CC0<br>Horror Hit Soundpack 1 · psychhead_　CC0</p>' +
           '<p>渲染　Three.js　MIT<br><a href="./credits.txt" target="_blank" rel="noopener">完整素材来源与许可</a></p><div class="actions">' +
           button(l.back, 'back') +
@@ -355,6 +355,8 @@ export class Menu {
             run
               .map((d, i) => names[i] + '　' + formatTime(d.seconds) + '　失败 ' + d.deaths + ' 次')
               .join('<br>') +
+            '</p><p class="creator">' +
+            l.creator +
             '</p><nav>' +
             button(l.main, 'home') +
             button('重新开始游戏', 'start') +
