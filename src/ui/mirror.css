@@ -1,0 +1,109 @@
+#seal {
+  align-self: center;
+  width: min(85vw, 55vh);
+  color: #eee4cc;
+  background: #100f0c;
+  padding: 3.4vh 4vh;
+  border: 1px solid #937348;
+  outline: 1px solid #624a31;
+  outline-offset: -0.65vh;
+  font-family: var(--serif);
+  text-shadow: none;
+  font-variant-numeric: tabular-nums;
+}
+#seal header {
+  font:
+    clamp(12px, 1.7vh, 18px) Georgia,
+    serif;
+  color: #b99e78;
+  letter-spacing: 0.18em;
+}
+#seal h2 {
+  font-size: clamp(21px, 3.2vh, 38px);
+  margin: 1.2vh 0 2.2vh;
+}
+.marks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid #705740;
+}
+.marks button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border: 1px solid #46382b;
+  aspect-ratio: 1;
+  color: #d2b995;
+}
+.marks button small {
+  position: absolute;
+  top: 4%;
+  left: 8%;
+  font: clamp(12px, 1.7vh, 18px) Georgia;
+}
+.marks svg {
+  width: 55%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#seal .aim {
+  outline: 1px solid #f4e8cf;
+  outline-offset: -4px;
+  color: white;
+}
+#seal [aria-pressed='true'] {
+  background: #d1a967;
+  color: #1e1209;
+}
+#seal p {
+  font-size: clamp(13px, 1.8vh, 20px);
+  margin: 1.8vh 0;
+  color: #c2b29b;
+}
+#seal footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: clamp(15px, 2.2vh, 23px);
+}
+#seal footer button {
+  padding: 0.7vh 1.45vh;
+}
+#seal [data-mark='confirm'] {
+  border: 1px solid #d9b578;
+  color: #f8d595;
+}
+#tip {
+  position: fixed;
+  top: -5px;
+  left: -5px;
+  width: 10px;
+  height: 10px;
+  background: #fff9e8;
+  border: 1px solid #000;
+  box-shadow: 0 1px 4px #000;
+}
+#panel.end strong {
+  font-variant-numeric: tabular-nums;
+}
+#panel.end .finale {
+  max-width: 62rem;
+}
+#panel.end .finale h2 {
+  margin-bottom: 2vh;
+}
+#panel.end .epilogue {
+  color: #e8dbc1;
+  font: 1.34rem/1.6 var(--serif);
+  letter-spacing: 0.1em;
+}
+#panel.end .tally {
+  font-size: 0.94rem;
+  margin: 1.6vh 0 2.7vh;
+}
+#panel.end .stats {
+  margin: 2vh 0;
+}

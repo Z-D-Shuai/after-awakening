@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>醒来之后</title>
+    <link rel="icon" href="data:," />
+    <style>
+      body {
+        margin: 0;
+        background: #080b0a;
+        color: #d7d5c5;
+      }
+      canvas {
+        display: block;
+      }
+      #loading {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-content: center;
+        background: #080b0a;
+        font: 20px SimSun;
+        letter-spacing: 0.26em;
+      }
+      #loading[hidden] {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="screen" aria-label="感染监牢"></canvas>
+    <div id="shade"></div>
+    <main id="panel"></main>
+    <div id="hud"></div>
+    <div id="preflight" aria-label="入场检查">
+      <img src="/assets/corridor.jpg" alt="" />
+    </div>
+    <div id="loading" role="status">正在载入《醒来之后》…</div>
+    <script type="module" src="/src/entry.ts"></script>
+  </body>
+</html>

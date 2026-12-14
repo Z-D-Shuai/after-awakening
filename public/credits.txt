@@ -1,0 +1,125 @@
+醒来之后   /   AFTER AWAKENING
+第一章　感染监牢　／　第二章　血水医院　／　第三章　镜中异影
+
+游戏原案与玩法设计　项目作者
+三章群像与入场走廊插画　OpenAI ImageGen（参考本项目角色与实机画面）
+程序、关卡搭建、角色改造、程序动画及音效合成　Codex
+
+模型基础　MakeHuman Community (CC0 1.0)
+Data Collection AB, Joel Palmius, Jonas Hauquier
+https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/3dobjs/base.obj
+https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/rigs/default.mhskel
+https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/rigs/default_weights.mhw
+https://github.com/makehumancommunity/makehuman/blob/master/LICENSE.md
+第一人称皮肤 · skins/middleage_asian_male · https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip
+模型与转运间道具 (CC0 1.0) · 在游戏中重新绑定、调整材质与比例
+Host.glb · Mint · https://mint.gg/free-3d-models/realistic-zombie-man
+Orderly.glb · Mint · https://mint.gg/free-3d-models/zombie-office-worker
+Veil.glb · Mint · https://mint.gg/free-3d-models/zombie-woman-character
+Warden.glb · Mint · https://mint.gg/free-3d-models/scary-monster-creature
+hospital-patient-monitor.glb · Mint · https://mint.gg/free-3d-models/hospital-patient-monitor
+adjustable-hospital-bed.glb · Mint · https://mint.gg/free-3d-models/adjustable-hospital-bed
+hospital-privacy-screen.glb · Mint · https://mint.gg/free-3d-models/hospital-privacy-screen
+iv-fluid-bag.glb · Mint · https://mint.gg/free-3d-models/iv-fluid-bag
+iv-infusion-pump.glb · Mint · https://mint.gg/free-3d-models/iv-infusion-pump
+oxygen-mask-with-tube.glb · Mint · https://mint.gg/free-3d-models/oxygen-mask-with-tube
+metal-medicine-cabinet.glb · Mint · https://mint.gg/free-3d-models/metal-medicine-cabinet
+surgical-operating-light.glb · Mint · https://mint.gg/free-3d-models/surgical-operating-light
+hospital-waiting-room-chairs.glb · Mint · https://mint.gg/free-3d-models/hospital-waiting-room-chairs
+hospital-gurney-stretcher.glb · Mint · https://mint.gg/free-3d-models/hospital-gurney-stretcher
+hospital-bedside-cabinet.glb · Mint · https://mint.gg/free-3d-models/hospital-bedside-cabinet
+wheelchair_01.glb · Garreth Dean · https://polyhaven.com/a/wheelchair_01
+industrial_wall_lamp.glb · Kuutti Siitonen · https://polyhaven.com/a/industrial_wall_lamp
+tool_cart.glb · Savva Zakharov · https://polyhaven.com/a/tool_cart
+medical_box.glb · Ulan Cabanilla · https://polyhaven.com/a/medical_box
+
+环境 PBR 材质　Poly Haven (CC0 1.0)
+concrete_floor_worn_001 · Dimitrios Savva, Rico Cilliers · https://polyhaven.com/a/concrete_floor_worn_001
+peeling_painted_wall · Dimitrios Savva · https://polyhaven.com/a/peeling_painted_wall
+rusty_metal_02 · Rob Tuytel · https://polyhaven.com/a/rusty_metal_02
+green_metal_rust · Rob Tuytel · https://polyhaven.com/a/green_metal_rust
+concrete_wall_004 · Dario Barresi, Charlotte Baglioni · https://polyhaven.com/a/concrete_wall_004
+rusty_painted_metal · Amal Kumar · https://polyhaven.com/a/rusty_painted_metal
+dirty_tiles · Matterfield, Jenelle van Heerden · https://polyhaven.com/a/dirty_tiles
+damaged_plaster · Amal Kumar · https://polyhaven.com/a/damaged_plaster
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Horror Sound Library · Little Robot Sound Factory
+www.littlerobotsoundfactory.com
+https://opengameart.org/content/horror-sound-effects-library
+CC BY 3.0 · https://creativecommons.org/licenses/by/3.0/
+Selected MP3 files are distributed as supplied. The game adds live mixing, spatialization and pitch changes.
+Horror Hit Soundpack 1 · psychhead_ (CC0 1.0) · https://opengameart.org/content/horror-hit-soundpack-1
+Monster Sound Effects Pack · Ogrebane (CC0 1.0)
+https://opengameart.org/content/monster-sound-effects-pack
+100 CC0 SFX #2 · rubberduck · https://opengameart.org/content/100-cc0-sfx-2
+Mechanical Sounds · Brian MacIntosh (BMacZero) · CC0 · https://opengameart.org/content/mechanical-sounds
+Dark Cavern Ambient · Paul Wortmann · CC0 · https://opengameart.org/content/dark-cavern-ambient
+
+air.mp3 — Horror%20Sound%20Library.zip / Horror Sound Library/Mp3/Ambience_MonstersBelly_00.mp3
+night.mp3 — Horror%20Sound%20Library.zip / Horror Sound Library/Mp3/Ambience_Hell_01.mp3
+drip.mp3 — Horror%20Sound%20Library.zip / Horror Sound Library/Mp3/Blood_Dripping_Loop_01.mp3
+drop.mp3 — Horror%20Sound%20Library.zip / Horror Sound Library/Mp3/Bloop Drip/Blood_Drip_03.mp3
+crack.mp3 — Horror%20Sound%20Library.zip / Horror Sound Library/Mp3/Bonecrack_00.mp3
+exhale.mp3 — Horror%20Sound%20Library.zip / Horror Sound Library/Mp3/Breath Scared/Breath_Scared_00.mp3
+pant.mp3 — Horror%20Sound%20Library.zip / Horror Sound Library/Mp3/Breath Scared/Breath_Scared_02.mp3
+gasp.mp3 — Horror%20Sound%20Library.zip / Horror Sound Library/Mp3/Breath Scared/Breath_Scared_07.mp3
+machine.mp3 — Horror%20Sound%20Library.zip / Horror Sound Library/Mp3/Evil_Machine_Loop_00.mp3
+gate.mp3 — Horror%20Sound%20Library.zip / Horror Sound Library/Mp3/Gate_Open_00.mp3
+deep.mp3 — Horror%20Sound%20Library.zip / Horror Sound Library/Mp3/Monster_05.mp3
+scream.mp3 — Horror%20Sound%20Library.zip / Horror Sound Library/Mp3/Scream_Male_02.mp3
+host0.mp3 — Horror%20Sound%20Library.zip / Horror Sound Library/Mp3/Zombie_00.mp3
+host1.mp3 — Horror%20Sound%20Library.zip / Horror Sound Library/Mp3/Zombie_01.mp3
+host2.mp3 — Horror%20Sound%20Library.zip / Horror Sound Library/Mp3/Zombie_02.mp3
+host3.mp3 — Horror%20Sound%20Library.zip / Horror Sound Library/Mp3/Zombie_04.mp3
+hostRush.mp3 — Horror%20Sound%20Library.zip / Horror Sound Library/Mp3/Zombie_03.mp3
+strain.mp3 — Horror%20Sound%20Library.zip / Horror Sound Library/Mp3/Breath Scared/Breath_Scared_03.mp3
+hitCrash.wav — horror_hit_soundpack_1.zip / Horror Hit Soundpack 1/Sound/Pitches/Bassy/Bassy 5.wav
+hitTurn.wav — horror_hit_soundpack_1.zip / Horror Hit Soundpack 1/Sound/Pitches/High/High 6.wav
+hitBars.wav — horror_hit_soundpack_1.zip / Horror Hit Soundpack 1/Sound/Pitches/Mid/Mid 6.wav
+hitPull.wav — horror_hit_soundpack_1.zip / Horror Hit Soundpack 1/Sound/Pitches/Very Bassy/Very Bassy 3.wav
+growl.wav — monster_sfx_pack.zip / monster_sfx_pack/monster-6.wav
+snarl.wav — monster_sfx_pack.zip / monster_sfx_pack/monster-8.wav
+heel1.ogg — sfx.zip / sfx100v2_footstep_01.ogg
+heel2.ogg — sfx.zip / sfx100v2_footstep_02.ogg
+wet1.ogg — sfx.zip / sfx100v2_footstep_wet_01.ogg
+wet2.ogg — sfx.zip / sfx100v2_footstep_wet_02.ogg
+wet3.ogg — sfx.zip / sfx100v2_footstep_wet_03.ogg
+clang.ogg — sfx.zip / sfx100v2_metal_hit_01.ogg
+shut.ogg — sfx.zip / sfx100v2_metal_hit_02.ogg
+scrape.ogg — sfx.zip / sfx100v2_metal_02.ogg
+whine.ogg — sfx.zip / sfx100v2_metal_04.ogg
+creak.ogg — sfx.zip / sfx100v2_door_03.ogg
+hinge.ogg — sfx.zip / sfx100v2_door_01.ogg
+pryMetal.ogg — sfx.zip / sfx100v2_metal_05.ogg
+seep.ogg — sfx.zip / sfx100v2_loop_water_02.ogg
+fan.ogg — sfx.zip / sfx100v2_loop_machine_02.ogg
+draft.ogg — sfx.zip / sfx100v2_loop_ambient_02.ogg
+clank.wav — clank1.wav
+rattle.wav — rattle1.wav
+latch.wav — mechanical2.wav
+hollow.ogg — dark_cavern_ambient_002.ogg
+
+Three.js including bundled examples
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.

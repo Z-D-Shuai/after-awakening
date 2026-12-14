@@ -1,0 +1,28 @@
+{
+  "name": "after-awakening",
+  "private": true,
+  "version": "0.5.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build --base=./",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "test:e2e": "node tests/play.mjs",
+    "test:retry": "node tests/retry.mjs",
+    "test:hospital": "node --experimental-strip-types tests/hospital-play.mjs",
+    "test:route": "node --experimental-strip-types tests/hospital-route.mjs",
+    "test:mirror": "node --experimental-strip-types tests/mirror-play.mjs",
+    "test:startup": "node tests/startup.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.187.0",
+    "playwright": "1.66.0",
+    "prettier": "3.6.2",
+    "typescript": "6.0.3",
+    "vite": "8.4.2"
+  }
+}

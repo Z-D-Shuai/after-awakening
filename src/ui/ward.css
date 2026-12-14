@@ -1,0 +1,136 @@
+.connection,
+.wardNotice {
+  position: fixed;
+  left: 6vw;
+  bottom: 8vh;
+  font: clamp(16px, 1.5vw, 26px) var(--serif);
+  color: #e3e1cf;
+  letter-spacing: 0.22em;
+}
+.connection {
+  font: 1rem var(--serif);
+  opacity: 0.82;
+  bottom: 5vh;
+  left: 4vw;
+  letter-spacing: 0.1em;
+}
+.wardNotice {
+  top: 5vh;
+  bottom: auto;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  font: 1rem var(--serif);
+}
+.wardHint {
+  color: #ece0c8;
+  font: 1.01em/1.75 var(--serif);
+  margin-top: 0.55rem;
+}
+#hud .slip {
+  position: absolute;
+  left: 6vw;
+  top: 50%;
+  transform: translateY(-50%) rotate(-2deg);
+  padding: 1.4em 1.7em;
+  width: min(19em, 35vw);
+  font-size: clamp(12px, 2.1vh, 20px);
+  background: linear-gradient(95deg, #a99d7f, #d9ccab 9%, #c7b99d 84%, #ad9e7e);
+}
+.slip h3 {
+  font-size: 1.52em;
+  color: #692d25;
+  margin: 0.14em 0 0.5em;
+  letter-spacing: 0.13em;
+}
+.slip > div {
+  margin: 0.67em 0;
+  font-size: 0.89em;
+}
+#hud .slip p {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #695d4794;
+  margin: 0;
+  padding: 0 0.7em;
+}
+.slip strong {
+  color: #652316;
+  font: italic 1.54em/1.74 Georgia;
+}
+.pinPanel {
+  position: absolute;
+  right: 12vw;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 1.2em 1.6em;
+  width: min(20em, 43vw);
+  background: linear-gradient(123deg, #23312ff7, #0d1414fa);
+  box-shadow:
+    0 1em 4em #020706bd,
+    inset 0 0 0 2px #50514b;
+  font-size: clamp(12px, 2.3vh, 21px);
+  text-align: center;
+}
+.pinHead {
+  letter-spacing: 0.2em;
+  text-align: left;
+  font-family: var(--serif);
+}
+.pinPanel output {
+  display: block;
+  background: #101b17;
+  color: #b1edcf;
+  font: 2em/1.77 monospace;
+  letter-spacing: 0.3em;
+  margin: 0.38em 0;
+  padding-left: 0.3em;
+}
+.digitKeys {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.44em;
+  margin: 1em 0;
+}
+.digitKeys b {
+  display: grid;
+  place-items: center;
+  height: 2.5em;
+  font:
+    1.22em Georgia,
+    'Microsoft YaHei';
+  color: #e6e6d7;
+  background: #38433e;
+  box-shadow: inset 0 -3px #141c19;
+}
+.digitKeys .lit {
+  color: #231911;
+  background: #ddc69f;
+}
+.pinPanel .meter {
+  width: 100%;
+  margin: 0.67em 0;
+  height: 3px;
+}
+.pinPanel .meter i {
+  background: #db7552;
+}
+.pinPanel small {
+  display: block;
+  font-size: 0.84em;
+  white-space: nowrap;
+}
+@media (max-width: 830px) {
+  .pinPanel {
+    right: 6vw;
+  }
+  .connection {
+    left: 2vw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #hud .slip {
+    transform: translateY(-50%);
+  }
+}

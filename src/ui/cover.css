@@ -1,0 +1,279 @@
+#panel.home,
+#panel.chapters {
+  --inset: clamp(50px, 9.2vw, 21vh);
+  padding: 5vh var(--inset);
+  background: #030706;
+  isolation: isolate;
+}
+.portrait {
+  position: fixed;
+  height: 100dvh;
+  aspect-ratio: 1672 / 941;
+  top: 0;
+  left: 69%;
+  transform: translateX(-69%);
+  z-index: -2;
+  pointer-events: none;
+  background: center / 100% 100% url('/assets/portrait.jpg');
+}
+.lamplight {
+  width: 100%;
+  height: 100%;
+}
+#panel.home::after,
+#panel.chapters::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #0206059e, #02060580 27%, transparent 53%),
+    radial-gradient(ellipse 76% 88% at 61% 41%, transparent 42%, #01050560 80%, #010404e0);
+}
+#panel.over-cover {
+  background:
+    linear-gradient(90deg, #020605fa 0%, #030605ea 42%, #050807a3),
+    #060a09 url('/assets/portrait.jpg') 69% center / cover no-repeat;
+}
+@media (min-aspect-ratio: 1672/941) {
+  .portrait {
+    left: auto;
+    right: 0;
+    transform: none;
+    mask-image: linear-gradient(90deg, transparent, black 22%);
+  }
+}
+.homeSection,
+.chapter-list {
+  margin-block: auto;
+}
+/* The bars are visible through the gaps around the title lettering. */
+.homeSection {
+  pointer-events: none;
+}
+.homeSection nav button {
+  pointer-events: auto;
+}
+.homeSection .brand {
+  display: block;
+  margin: 0 0 clamp(22px, 7.6vh, 128px) -0.07em;
+  font-size: clamp(64px, min(7.95vw, 14.2vh), 192px);
+}
+.homeSection .brand span {
+  display: block;
+  font:
+    0.123em/1.5 Georgia,
+    serif;
+  letter-spacing: 0.7em;
+  margin: -0.42em 0 0 0.97em;
+  color: #c9beab;
+  white-space: nowrap;
+}
+.homeSection nav {
+  width: max-content;
+}
+.homeSection nav,
+.chapter-list nav {
+  padding: 0;
+  gap: 0;
+}
+.homeSection nav button,
+.chapter-list nav button {
+  display: flex;
+  position: relative;
+  align-items: center;
+  height: clamp(42px, 6.85vh, 90px);
+  font: clamp(20px, min(1.7vw, 3.06vh), 38px) / 1.5 var(--serif);
+  letter-spacing: 0.24em;
+  padding: 0 0.3em;
+  color: #c6c4b8;
+  text-shadow: 0 2px 4px #010301;
+  transform: none;
+}
+.homeSection nav button[data-primary] {
+  color: #ebdfc9;
+}
+.homeSection nav button:disabled {
+  color: #858880;
+  opacity: 1;
+}
+.homeSection nav button.selected,
+.chapter-list nav button.selected {
+  color: #fff9e8;
+}
+.homeSection nav button small,
+.chapter-list nav button small,
+.chapter-line {
+  white-space: nowrap;
+  font: 0.64em var(--serif);
+  color: #cbb395;
+  letter-spacing: 0.11em;
+}
+.homeSection nav small,
+.chapter-line {
+  margin-left: 1.25em;
+}
+.home .full {
+  display: flex;
+  align-items: center;
+  position: fixed;
+  right: 4vw;
+  bottom: 4.6vh;
+  gap: 0.67em;
+  padding: 0.4em;
+  color: #d2cbbb;
+  font: clamp(14px, 1vw, 22px) var(--serif);
+  letter-spacing: 0.12em;
+}
+.home .full svg {
+  height: 1.16em;
+  width: 1.16em;
+}
+.home .full {
+  text-shadow:
+    0 1px 4px black,
+    0 1px 8px black;
+}
+.chapter-list h2 {
+  font-size: clamp(34px, 5.2vh, 78px);
+  margin-bottom: 5.4vh;
+}
+.chapter-list nav button {
+  height: clamp(58px, 10.8vh, 122px);
+  font-size: clamp(23px, min(2.14vw, 4vh), 46px);
+  letter-spacing: 0.16em;
+  padding: 0;
+}
+.chapter-list nav small {
+  margin-right: 1.36em;
+}
+.chapter-list nav [data-do='back'] {
+  font-size: clamp(18px, 2.54vh, 32px);
+  margin-top: 3vh;
+  height: 2em;
+}
+.whispers {
+  position: fixed;
+  inset: auto 0 8.6vh;
+  text-align: center;
+  font: clamp(16px, 2.25vh, 32px) var(--serif);
+  letter-spacing: 0.19em;
+  text-shadow:
+    0 1px 5px #000,
+    0 2px 9px #020202;
+  pointer-events: none;
+}
+.whispers p {
+  display: none;
+  color: #e2decf;
+}
+.home[data-clue]:not([data-clue='']) {
+  cursor: pointer;
+}
+.home .whispers {
+  bottom: 6vh;
+}
+.home[data-clue='1'] .whispers p:nth-child(1),
+.home[data-clue='2'] .whispers p:nth-child(2),
+.home[data-clue='3'] .whispers p:nth-child(3),
+.chapter-list:has([data-chapter='1'].selected) .whispers p:first-child,
+.chapter-list:has([data-chapter='2'].selected) .whispers p:nth-child(2),
+.chapter-list:has([data-chapter='3'].selected) .whispers p:last-child {
+  display: block;
+}
+@media (max-aspect-ratio: 5/3) {
+  #panel.home::after,
+  #panel.chapters::after {
+    background: linear-gradient(90deg, #020605ed, #020605a8 32%, transparent 66%);
+  }
+  .homeSection .brand {
+    font-size: 9.8vw;
+  }
+  /* Keep the lit object in frame even if it sits beyond the default crop. */
+  .chapters:has([data-chapter='1'].selected) .portrait {
+    left: 24%;
+    transform: translateX(-24%);
+  }
+  .chapters:has([data-chapter='2'].selected) .portrait {
+    left: 42%;
+    transform: translateX(-42%);
+  }
+  .chapters:has([data-chapter='3'].selected) .portrait {
+    left: 100%;
+    transform: translateX(-100%);
+  }
+  #panel.chapters::after {
+    background: linear-gradient(90deg, #020605f0, #02060583 25%, transparent 56%);
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .home .whispers {
+    top: 5vh;
+    bottom: auto;
+  }
+  #panel.home,
+  #panel.chapters {
+    align-items: flex-end;
+    padding-bottom: 8vh;
+  }
+  #panel.home .homeSection,
+  #panel.chapters .chapter-list {
+    margin-block: auto 0;
+  }
+  .homeSection .brand {
+    font-size: min(14.4vw, 10vh);
+    margin-bottom: 3vh;
+  }
+  .homeSection nav button {
+    height: clamp(40px, 5.8vh, 68px);
+  }
+  .homeSection .brand span {
+    margin-top: 0.25em;
+    font-size: max(10px, 0.14em);
+    letter-spacing: 0.43em;
+  }
+  #panel.home::after,
+  #panel.chapters::after {
+    background: linear-gradient(0deg, #020504 2%, #020504dc 32%, transparent 75%);
+  }
+  .portrait {
+    height: 74vh;
+    mask-image: linear-gradient(black 50%, transparent);
+  }
+  .chapters .portrait {
+    height: 61vh;
+  }
+  .whispers {
+    bottom: 4vh;
+    font-size: 15px;
+  }
+  #panel.chapters .chapter-list {
+    margin-bottom: 2vh;
+  }
+  .chapter-list nav button {
+    height: 7.8vh;
+  }
+  .chapter-list h2 {
+    margin-bottom: 2vh;
+  }
+  .chapter-list nav small,
+  .chapter-list .chapter-line {
+    font-size: 14px;
+  }
+}
+@media (max-height: 560px) {
+  .homeSection .brand {
+    font-size: 13vh;
+    margin-bottom: 4vh;
+  }
+  .homeSection nav button {
+    height: 9.3vh;
+    font-size: 18px;
+  }
+  .chapter-list nav button {
+    height: 12vh;
+  }
+  .chapter-list h2 {
+    font-size: 27px;
+  }
+}

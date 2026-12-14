@@ -1,0 +1,1653 @@
+{
+  "date": "2026-12-14",
+  "scope": "C1 C2 C3",
+  "inventory": [
+    {
+      "file": "public/assets/Host.glb",
+      "bytes": 1825452,
+      "sha256": "1e2e048a93d0146db627f568f859c441c6451ba84efb73138a585bb343b841db",
+      "origin": {
+        "author": "Mint",
+        "license": "CC0",
+        "original": "assets_source/ward/realistic-zombie-man.glb",
+        "sourceHash": "da2eb3a3e2a638c599d9590af011282756ff2a9b96338a4de9b246e589f5a676",
+        "url": "https://mint.gg/free-3d-models/realistic-zombie-man",
+        "modified": true,
+        "credit": false,
+        "use": "感染者或变异者 · Host",
+        "creator": "scripts/ward.py",
+        "sourceProject": "assets_source/Ward.blend",
+        "changes": "适配比例、重新绑定、污渍顶点色、程序化动作及束具"
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/Orderly.glb",
+      "bytes": 1775912,
+      "sha256": "502e5d61eb88059dd02858c01ce6233f34f8bb2f2c8d0acf6baf289b8825e17b",
+      "origin": {
+        "author": "Mint",
+        "license": "CC0",
+        "original": "assets_source/ward/zombie-office-worker.glb",
+        "sourceHash": "0cf8dc622e4e3f124fac0051536618b84fb0a158ecd258cf5e40b1dabc2d7d30",
+        "url": "https://mint.gg/free-3d-models/zombie-office-worker",
+        "modified": true,
+        "credit": false,
+        "use": "感染者或变异者 · Orderly",
+        "creator": "scripts/ward.py",
+        "sourceProject": "assets_source/Ward.blend",
+        "changes": "适配比例、重新绑定、污渍顶点色、程序化动作及束具"
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/Patient.glb",
+      "bytes": 4434404,
+      "sha256": "6f65bb5dc3123ca92377727c20f1bbc59fb16ff35c63eafc683d31e3023f7d7f",
+      "origin": {
+        "sources": [
+          {
+            "file": "base.obj",
+            "author": "Data Collection AB, Joel Palmius, Jonas Hauquier / MakeHuman Community",
+            "url": "https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/3dobjs/base.obj",
+            "license": "CC0",
+            "date": "2026-12-14",
+            "changes": "体型与服饰重建、绑定精简、顶点着色、导出 GLB"
+          },
+          {
+            "file": "rig.json",
+            "author": "Data Collection AB, Joel Palmius, Jonas Hauquier / MakeHuman Community",
+            "url": "https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/rigs/default.mhskel",
+            "license": "CC0",
+            "date": "2026-12-14",
+            "changes": "体型与服饰重建、绑定精简、顶点着色、导出 GLB"
+          },
+          {
+            "file": "weights.json",
+            "author": "Data Collection AB, Joel Palmius, Jonas Hauquier / MakeHuman Community",
+            "url": "https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/rigs/default_weights.mhw",
+            "license": "CC0",
+            "date": "2026-12-14",
+            "changes": "体型与服饰重建、绑定精简、顶点着色、导出 GLB"
+          },
+          {
+            "file": "assets_source/ward/middleage_lightskinned_male_diffuse2.png",
+            "author": "Data Collection AB, Joel Palmius, Jonas Hauquier / MakeHuman Community",
+            "license": "CC0",
+            "url": "https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip",
+            "original": "skins/middleage_asian_male",
+            "evidence": "assets_source/ward/middleage_asian_male.mhmat"
+          }
+        ],
+        "modified": true,
+        "use": "Patient",
+        "sourceProject": "assets_source/Ward.blend",
+        "creator": "scripts/ward.py (base: assets_source/Isolation.blend)",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/Veil.glb",
+      "bytes": 2177632,
+      "sha256": "8bc362c12fe3905e0473b251cec55ad9a9ad78e77630f63606fe7d83b38864af",
+      "origin": {
+        "author": "Mint",
+        "license": "CC0",
+        "original": "assets_source/ward/zombie-woman-character.glb",
+        "sourceHash": "68e2f789c4409a034d0db0fa528bd9eadd274b66e786757171c0d9ccdf02e14e",
+        "url": "https://mint.gg/free-3d-models/zombie-woman-character",
+        "modified": true,
+        "credit": false,
+        "use": "感染者或变异者 · Veil",
+        "creator": "scripts/ward.py",
+        "sourceProject": "assets_source/Ward.blend",
+        "changes": "适配比例、重新绑定、污渍顶点色、程序化动作及束具"
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/Warden.glb",
+      "bytes": 2079684,
+      "sha256": "949b89784b55df265ba73493c80451982b6dc20a57419985a29539a3325474c6",
+      "origin": {
+        "author": "Mint",
+        "license": "CC0",
+        "original": "assets_source/ward/scary-monster-creature.glb",
+        "sourceHash": "573bb1bc1a8ed380ae4a4e393f4fcc4f50d3ba318e1c3694b5aab93d9cc2f02a",
+        "url": "https://mint.gg/free-3d-models/scary-monster-creature",
+        "modified": true,
+        "credit": false,
+        "use": "感染者或变异者 · Warden",
+        "creator": "scripts/ward.py",
+        "sourceProject": "assets_source/Ward.blend",
+        "changes": "适配比例、重新绑定、污渍顶点色、程序化动作及束具"
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/adjustable-hospital-bed.glb",
+      "bytes": 1777988,
+      "sha256": "b11411315c480b2877b8a42d68889e985a8b69172f09371efee4ee2fb7daa94d",
+      "origin": {
+        "author": "Mint",
+        "license": "CC0",
+        "original": "assets_source/ward/adjustable-hospital-bed.glb",
+        "sourceHash": "b11411315c480b2877b8a42d68889e985a8b69172f09371efee4ee2fb7daa94d",
+        "url": "https://mint.gg/free-3d-models/adjustable-hospital-bed",
+        "modified": false,
+        "credit": false,
+        "use": "转运室与牢房",
+        "creator": "scripts/ward_props.py",
+        "changes": "原始 GLB，游戏内实例化与调色"
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/air.mp3",
+      "bytes": 1445754,
+      "sha256": "48691a102830942b4815013f6749b91a8476ccdabfd0ec0360662906e9ebebff",
+      "origin": {
+        "author": "Little Robot Sound Factory",
+        "license": "CC BY 3.0",
+        "url": "https://opengameart.org/content/horror-sound-effects-library",
+        "original": "Horror%20Sound%20Library.zip / Horror Sound Library/Mp3/Ambience_MonstersBelly_00.mp3",
+        "date": "2026-12-14",
+        "modified": false,
+        "use": "空间音效及环境混音",
+        "credit": true
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/ambush-clinger.jpg",
+      "bytes": 199120,
+      "sha256": "fae42d4a190da75af3776575575e4cfd18c04bde677ceac4ef1f3654f7819747",
+      "origin": {
+        "author": "Mint",
+        "license": "CC0",
+        "original": "public/assets/Host.glb",
+        "sourceHash": "1e2e048a93d0146db627f568f859c441c6451ba84efb73138a585bb343b841db",
+        "creator": "scripts/render-ambush.mjs",
+        "use": "按键检查失误时出现的怪物 · 镜中附身者",
+        "changes": "骨骼动作、灯光与透视摄影，预渲染 16 帧",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/ambush-veil.jpg",
+      "bytes": 265852,
+      "sha256": "df4d9f5babff7378b9d8d05f61488f34b557ae1081ae55d9b399abd71e630479",
+      "origin": {
+        "author": "Mint",
+        "license": "CC0",
+        "original": "public/assets/Veil.glb",
+        "sourceHash": "8bc362c12fe3905e0473b251cec55ad9a9ad78e77630f63606fe7d83b38864af",
+        "creator": "scripts/render-ambush.mjs",
+        "use": "按键检查失误时出现的怪物 · Veil",
+        "changes": "骨骼动作、灯光与透视摄影，预渲染 16 帧",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/ambush-warden.jpg",
+      "bytes": 314717,
+      "sha256": "f4c831e2fa7f2efda2ae235fa8de7e69999cadb2e3ca4fb6524e1a67ee6977ce",
+      "origin": {
+        "author": "Mint",
+        "license": "CC0",
+        "original": "public/assets/Warden.glb",
+        "sourceHash": "949b89784b55df265ba73493c80451982b6dc20a57419985a29539a3325474c6",
+        "creator": "scripts/render-ambush.mjs",
+        "use": "按键检查失误时出现的怪物 · Warden",
+        "changes": "骨骼动作、灯光与透视摄影，预渲染 16 帧",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/ambush.jpg",
+      "bytes": 310323,
+      "sha256": "f00aa2621dff7d504f41e813e7c337f496fc6449e4565c21fe95cebe79ae8ddd",
+      "origin": {
+        "author": "Mint",
+        "license": "CC0",
+        "original": "public/assets/Orderly.glb",
+        "sourceHash": "502e5d61eb88059dd02858c01ce6233f34f8bb2f2c8d0acf6baf289b8825e17b",
+        "creator": "scripts/render-ambush.mjs",
+        "use": "按键检查失误时出现的怪物 · Orderly",
+        "changes": "骨骼动作、灯光与透视摄影，预渲染 16 帧",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/barc.jpg",
+      "bytes": 564932,
+      "sha256": "adaf094391518b6afe787a123942110aa88ef521c844f970b124420f5ed5d3d9",
+      "origin": {
+        "name": "rusty_metal_02",
+        "author": [
+          "Rob Tuytel"
+        ],
+        "source": "https://polyhaven.com/a/rusty_metal_02",
+        "license": "CC0",
+        "date": "2026-12-14",
+        "original": "rusty_metal_02_diff_1k.jpg",
+        "modified": false,
+        "use": "监牢、转运间、血水医院与镜厅",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/barn.jpg",
+      "bytes": 403156,
+      "sha256": "995197a62cac6fbb000e6e6591a3330a3b77ef069c4ac58f505b586b9bdbd97b",
+      "origin": {
+        "name": "rusty_metal_02",
+        "author": [
+          "Rob Tuytel"
+        ],
+        "source": "https://polyhaven.com/a/rusty_metal_02",
+        "license": "CC0",
+        "date": "2026-12-14",
+        "original": "rusty_metal_02_nor_gl_1k.jpg",
+        "modified": false,
+        "use": "监牢、转运间、血水医院与镜厅",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/barr.jpg",
+      "bytes": 135023,
+      "sha256": "178deb5896232f0498555676e55a3be1d6d197e2211d8d17cb8386a868bfd54a",
+      "origin": {
+        "name": "rusty_metal_02",
+        "author": [
+          "Rob Tuytel"
+        ],
+        "source": "https://polyhaven.com/a/rusty_metal_02",
+        "license": "CC0",
+        "date": "2026-12-14",
+        "original": "rusty_metal_02_rough_1k.jpg",
+        "modified": false,
+        "use": "监牢、转运间、血水医院与镜厅",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/blockc.jpg",
+      "bytes": 531968,
+      "sha256": "446261c8d9ae49e5ca9858fe590a71a53cbd3c3b5fcf54f6adcc5c14a649c14f",
+      "origin": {
+        "name": "concrete_wall_004",
+        "author": [
+          "Dario Barresi",
+          "Charlotte Baglioni"
+        ],
+        "source": "https://polyhaven.com/a/concrete_wall_004",
+        "license": "CC0",
+        "date": "2026-12-14",
+        "original": "concrete_wall_004_diff_1k.jpg",
+        "modified": false,
+        "use": "监牢、转运间、血水医院与镜厅",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/blockn.jpg",
+      "bytes": 993350,
+      "sha256": "91fb0da4686d6735e6091974c235c0eefd26fd27840547cbfe03b1e6fcde3544",
+      "origin": {
+        "name": "concrete_wall_004",
+        "author": [
+          "Dario Barresi",
+          "Charlotte Baglioni"
+        ],
+        "source": "https://polyhaven.com/a/concrete_wall_004",
+        "license": "CC0",
+        "date": "2026-12-14",
+        "original": "concrete_wall_004_nor_gl_1k.jpg",
+        "modified": false,
+        "use": "监牢、转运间、血水医院与镜厅",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/blockr.jpg",
+      "bytes": 233170,
+      "sha256": "ca10ef32dd1cc81c87fbb6a711ede7fde317a4caa0b4f574cc8203b642c05d03",
+      "origin": {
+        "name": "concrete_wall_004",
+        "author": [
+          "Dario Barresi",
+          "Charlotte Baglioni"
+        ],
+        "source": "https://polyhaven.com/a/concrete_wall_004",
+        "license": "CC0",
+        "date": "2026-12-14",
+        "original": "concrete_wall_004_rough_1k.jpg",
+        "modified": false,
+        "use": "监牢、转运间、血水医院与镜厅",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/clang.ogg",
+      "bytes": 13340,
+      "sha256": "ad7167446b3d2fe0f5bb9009c4c4c6bca583107d4525549239782a22d84a5db0",
+      "origin": {
+        "author": "rubberduck",
+        "license": "CC0",
+        "url": "https://opengameart.org/content/100-cc0-sfx-2",
+        "original": "sfx.zip / sfx100v2_metal_hit_01.ogg",
+        "date": "2026-12-14",
+        "modified": false,
+        "use": "空间音效及环境混音",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/clank.wav",
+      "bytes": 59436,
+      "sha256": "899a46a8423fa0ca349b3c70a07a422d1eaa3a58695ce6facfbae074dd70226f",
+      "origin": {
+        "author": "Brian MacIntosh (BMacZero)",
+        "license": "CC0",
+        "url": "https://opengameart.org/content/mechanical-sounds",
+        "original": "clank1.wav",
+        "date": "2026-12-14",
+        "modified": false,
+        "use": "空间音效及环境混音",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/corridor.jpg",
+      "bytes": 248958,
+      "sha256": "2e67b7a94c9ad7d402329671e50757748f8778635abc842611c6214c771f7892",
+      "origin": {
+        "creator": "OpenAI ImageGen",
+        "use": "入场检查走廊",
+        "original": "assets_source/title/corridor.png",
+        "sourceHash": "adb464aae0dce560ce2582ad7295024337f2b2c0db05c841b183c4b81fdfc76d",
+        "sources": [
+          "assets_source/title/portrait.png"
+        ],
+        "license": "本项目生成插画，角色参考来自项目自有实机画面与清单中的 CC0 模型",
+        "changes": "JPEG 编码",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/crack.mp3",
+      "bytes": 17717,
+      "sha256": "24825f8de5182408fe6c1975d2a2b9adc06aca8c4cf2dd0d97476cd2b6a03c43",
+      "origin": {
+        "author": "Little Robot Sound Factory",
+        "license": "CC BY 3.0",
+        "url": "https://opengameart.org/content/horror-sound-effects-library",
+        "original": "Horror%20Sound%20Library.zip / Horror Sound Library/Mp3/Bonecrack_00.mp3",
+        "date": "2026-12-14",
+        "modified": false,
+        "use": "空间音效及环境混音",
+        "credit": true
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/creak.ogg",
+      "bytes": 12603,
+      "sha256": "9776b3858ca41bb6e8363b8195a70ebc70e3404a6c08ead1907177c65ccd04b6",
+      "origin": {
+        "author": "rubberduck",
+        "license": "CC0",
+        "url": "https://opengameart.org/content/100-cc0-sfx-2",
+        "original": "sfx.zip / sfx100v2_door_03.ogg",
+        "date": "2026-12-14",
+        "modified": false,
+        "use": "空间音效及环境混音",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/deep.mp3",
+      "bytes": 136959,
+      "sha256": "fb2e31c5e24b530fe19c2384395c89bd1118851ddd50e2e1eb1a839ff503540f",
+      "origin": {
+        "author": "Little Robot Sound Factory",
+        "license": "CC BY 3.0",
+        "url": "https://opengameart.org/content/horror-sound-effects-library",
+        "original": "Horror%20Sound%20Library.zip / Horror Sound Library/Mp3/Monster_05.mp3",
+        "date": "2026-12-14",
+        "modified": false,
+        "use": "空间音效及环境混音",
+        "credit": true
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/doorc.jpg",
+      "bytes": 212088,
+      "sha256": "4509ab0cb1cf6bf9b9f970450a41f83ebd9bff178006deae568ff34b404856fc",
+      "origin": {
+        "name": "green_metal_rust",
+        "author": [
+          "Rob Tuytel"
+        ],
+        "source": "https://polyhaven.com/a/green_metal_rust",
+        "license": "CC0",
+        "date": "2026-12-14",
+        "original": "green_metal_rust_diff_1k.jpg",
+        "modified": false,
+        "use": "监牢、转运间、血水医院与镜厅",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/doorn.jpg",
+      "bytes": 121379,
+      "sha256": "8ecb28b0ea4026b740ce492e3f606f61a76bdce1f78cb2e29287bf9a56c54a80",
+      "origin": {
+        "name": "green_metal_rust",
+        "author": [
+          "Rob Tuytel"
+        ],
+        "source": "https://polyhaven.com/a/green_metal_rust",
+        "license": "CC0",
+        "date": "2026-12-14",
+        "original": "green_metal_rust_nor_gl_1k.jpg",
+        "modified": false,
+        "use": "监牢、转运间、血水医院与镜厅",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/doorr.jpg",
+      "bytes": 124360,
+      "sha256": "f214f22608dd75aa3e7b4da8bffac97c344cbacbc50f49ba0beb0236701a622c",
+      "origin": {
+        "name": "green_metal_rust",
+        "author": [
+          "Rob Tuytel"
+        ],
+        "source": "https://polyhaven.com/a/green_metal_rust",
+        "license": "CC0",
+        "date": "2026-12-14",
+        "original": "green_metal_rust_rough_1k.jpg",
+        "modified": false,
+        "use": "监牢、转运间、血水医院与镜厅",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/draft.ogg",
+      "bytes": 57688,
+      "sha256": "e0ff913ddca018d6f97f1bb4d5f8e0b5ab913e4421d1e5f7ccbd4ffadd908573",
+      "origin": {
+        "author": "rubberduck",
+        "license": "CC0",
+        "url": "https://opengameart.org/content/100-cc0-sfx-2",
+        "original": "sfx.zip / sfx100v2_loop_ambient_02.ogg",
+        "date": "2026-12-14",
+        "modified": false,
+        "use": "空间音效及环境混音",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/drip.mp3",
+      "bytes": 188244,
+      "sha256": "256f0b1001c93af09c780ea1bf8284fad39a4137d9d40ba35900b62f2f73f317",
+      "origin": {
+        "author": "Little Robot Sound Factory",
+        "license": "CC BY 3.0",
+        "url": "https://opengameart.org/content/horror-sound-effects-library",
+        "original": "Horror%20Sound%20Library.zip / Horror Sound Library/Mp3/Blood_Dripping_Loop_01.mp3",
+        "date": "2026-12-14",
+        "modified": false,
+        "use": "空间音效及环境混音",
+        "credit": true
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/drop.mp3",
+      "bytes": 7059,
+      "sha256": "63c8260999a370b9eb9248611a400fc6cd7028067b5e6ec163773e75c8d3dff2",
+      "origin": {
+        "author": "Little Robot Sound Factory",
+        "license": "CC BY 3.0",
+        "url": "https://opengameart.org/content/horror-sound-effects-library",
+        "original": "Horror%20Sound%20Library.zip / Horror Sound Library/Mp3/Bloop Drip/Blood_Drip_03.mp3",
+        "date": "2026-12-14",
+        "modified": false,
+        "use": "空间音效及环境混音",
+        "credit": true
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/exhale.mp3",
+      "bytes": 48259,
+      "sha256": "94ced2f26be58ed1496c4bd55e3a7a803fe9e4ddf9aeec4413b8d68a52266484",
+      "origin": {
+        "author": "Little Robot Sound Factory",
+        "license": "CC BY 3.0",
+        "url": "https://opengameart.org/content/horror-sound-effects-library",
+        "original": "Horror%20Sound%20Library.zip / Horror Sound Library/Mp3/Breath Scared/Breath_Scared_00.mp3",
+        "date": "2026-12-14",
+        "modified": false,
+        "use": "空间音效及环境混音",
+        "credit": true
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/fan.ogg",
+      "bytes": 123685,
+      "sha256": "098f3c6ea71eef9ccd1667f36e9bd8cfd51857603ff56f649ab742dd75d8fe98",
+      "origin": {
+        "author": "rubberduck",
+        "license": "CC0",
+        "url": "https://opengameart.org/content/100-cc0-sfx-2",
+        "original": "sfx.zip / sfx100v2_loop_machine_02.ogg",
+        "date": "2026-12-14",
+        "modified": false,
+        "use": "空间音效及环境混音",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/floorc.jpg",
+      "bytes": 118806,
+      "sha256": "6e40c0fc908f4d66431836f5abe203f3a4eb064e88824378a91a46a26e2f464c",
+      "origin": {
+        "name": "concrete_floor_worn_001",
+        "author": [
+          "Dimitrios Savva",
+          "Rico Cilliers"
+        ],
+        "source": "https://polyhaven.com/a/concrete_floor_worn_001",
+        "license": "CC0",
+        "date": "2026-12-14",
+        "original": "concrete_floor_worn_001_diff_1k.jpg",
+        "modified": false,
+        "use": "监牢、转运间、血水医院与镜厅",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/floorn.jpg",
+      "bytes": 110906,
+      "sha256": "523bd94a1be5dd2f11c2ae2b7d7c77445cf5bd9e41604db515a7c8364dcba067",
+      "origin": {
+        "name": "concrete_floor_worn_001",
+        "author": [
+          "Dimitrios Savva",
+          "Rico Cilliers"
+        ],
+        "source": "https://polyhaven.com/a/concrete_floor_worn_001",
+        "license": "CC0",
+        "date": "2026-12-14",
+        "original": "concrete_floor_worn_001_nor_gl_1k.jpg",
+        "modified": false,
+        "use": "监牢、转运间、血水医院与镜厅",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/floorr.jpg",
+      "bytes": 181942,
+      "sha256": "069efe4ca018e0ef61fd8cc9964395ba8272284ae239da68d7f87988e2e9f488",
+      "origin": {
+        "name": "concrete_floor_worn_001",
+        "author": [
+          "Dimitrios Savva",
+          "Rico Cilliers"
+        ],
+        "source": "https://polyhaven.com/a/concrete_floor_worn_001",
+        "license": "CC0",
+        "date": "2026-12-14",
+        "original": "concrete_floor_worn_001_rough_1k.jpg",
+        "modified": false,
+        "use": "监牢、转运间、血水医院与镜厅",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/gasp.mp3",
+      "bytes": 34013,
+      "sha256": "b09c040815e9eed7a5e8e0aa9f39ba4db87bc0839bd9b0e70a746141955035fe",
+      "origin": {
+        "author": "Little Robot Sound Factory",
+        "license": "CC BY 3.0",
+        "url": "https://opengameart.org/content/horror-sound-effects-library",
+        "original": "Horror%20Sound%20Library.zip / Horror Sound Library/Mp3/Breath Scared/Breath_Scared_07.mp3",
+        "date": "2026-12-14",
+        "modified": false,
+        "use": "空间音效及环境混音",
+        "credit": true
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/gate.mp3",
+      "bytes": 27121,
+      "sha256": "716b5441926b2d351426ce8637cdef1297b9f568d9d262102573b389a6cf14ca",
+      "origin": {
+        "author": "Little Robot Sound Factory",
+        "license": "CC BY 3.0",
+        "url": "https://opengameart.org/content/horror-sound-effects-library",
+        "original": "Horror%20Sound%20Library.zip / Horror Sound Library/Mp3/Gate_Open_00.mp3",
+        "date": "2026-12-14",
+        "modified": false,
+        "use": "空间音效及环境混音",
+        "credit": true
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/growl.wav",
+      "bytes": 265692,
+      "sha256": "8aac51b6b0d058bf8a78000463897a3e633e3012f6517b6de3e36e453d6ad772",
+      "origin": {
+        "author": "Ogrebane",
+        "license": "CC0",
+        "url": "https://opengameart.org/content/monster-sound-effects-pack",
+        "original": "monster_sfx_pack.zip / monster_sfx_pack/monster-6.wav",
+        "date": "2026-12-14",
+        "modified": false,
+        "use": "空间音效及环境混音",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/heel1.ogg",
+      "bytes": 8134,
+      "sha256": "007a96c62d6c335df0d292bdc5cf44fef768b7e2f14378759d03673be6be7ec6",
+      "origin": {
+        "author": "rubberduck",
+        "license": "CC0",
+        "url": "https://opengameart.org/content/100-cc0-sfx-2",
+        "original": "sfx.zip / sfx100v2_footstep_01.ogg",
+        "date": "2026-12-14",
+        "modified": false,
+        "use": "空间音效及环境混音",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/heel2.ogg",
+      "bytes": 8318,
+      "sha256": "8b478a7245bbe358fcddaa5047f8f4e29c8eca52ff79c25d489b5f378747228c",
+      "origin": {
+        "author": "rubberduck",
+        "license": "CC0",
+        "url": "https://opengameart.org/content/100-cc0-sfx-2",
+        "original": "sfx.zip / sfx100v2_footstep_02.ogg",
+        "date": "2026-12-14",
+        "modified": false,
+        "use": "空间音效及环境混音",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/hinge.ogg",
+      "bytes": 9219,
+      "sha256": "3fffeef28d3c1662814c33411fe5e76cbb1f74fe58c9ed0cab796c57ca9846b7",
+      "origin": {
+        "author": "rubberduck",
+        "license": "CC0",
+        "url": "https://opengameart.org/content/100-cc0-sfx-2",
+        "original": "sfx.zip / sfx100v2_door_01.ogg",
+        "date": "2026-12-14",
+        "modified": false,
+        "use": "空间音效及环境混音",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/hitBars.wav",
+      "bytes": 1053032,
+      "sha256": "5e11399660cae3045b4ebb18955a22e268d04ca868dad8b8a97eeb79e4b4d9f3",
+      "origin": {
+        "author": "psychhead_",
+        "license": "CC0",
+        "url": "https://opengameart.org/content/horror-hit-soundpack-1",
+        "original": "horror_hit_soundpack_1.zip / Horror Hit Soundpack 1/Sound/Pitches/Mid/Mid 6.wav",
+        "date": "2026-12-14",
+        "modified": false,
+        "use": "空间音效及环境混音",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/hitCrash.wav",
+      "bytes": 1138928,
+      "sha256": "a5d8190d4106134a497fbda55ba45a45a146e1fe1741f2594c4da6f7ae2b145f",
+      "origin": {
+        "author": "psychhead_",
+        "license": "CC0",
+        "url": "https://opengameart.org/content/horror-hit-soundpack-1",
+        "original": "horror_hit_soundpack_1.zip / Horror Hit Soundpack 1/Sound/Pitches/Bassy/Bassy 5.wav",
+        "date": "2026-12-14",
+        "modified": false,
+        "use": "空间音效及环境混音",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/hitPull.wav",
+      "bytes": 911812,
+      "sha256": "eb829474026c9c165af7875ea0eb7c61f1246cfadb91970716c9b0117eff0aab",
+      "origin": {
+        "author": "psychhead_",
+        "license": "CC0",
+        "url": "https://opengameart.org/content/horror-hit-soundpack-1",
+        "original": "horror_hit_soundpack_1.zip / Horror Hit Soundpack 1/Sound/Pitches/Very Bassy/Very Bassy 3.wav",
+        "date": "2026-12-14",
+        "modified": false,
+        "use": "空间音效及环境混音",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/hitTurn.wav",
+      "bytes": 958556,
+      "sha256": "4368e2c4aec28d5a1e102e6eab823f6ebd043e017ec088c43bc6e35b70b95aeb",
+      "origin": {
+        "author": "psychhead_",
+        "license": "CC0",
+        "url": "https://opengameart.org/content/horror-hit-soundpack-1",
+        "original": "horror_hit_soundpack_1.zip / Horror Hit Soundpack 1/Sound/Pitches/High/High 6.wav",
+        "date": "2026-12-14",
+        "modified": false,
+        "use": "空间音效及环境混音",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/hollow.ogg",
+      "bytes": 1693463,
+      "sha256": "d010bb0c3f9e9f855e0ce36486f30673db414739c02d62344398197927fdc24a",
+      "origin": {
+        "author": "Paul Wortmann",
+        "license": "CC0",
+        "url": "https://opengameart.org/content/dark-cavern-ambient",
+        "original": "dark_cavern_ambient_002.ogg",
+        "date": "2026-12-14",
+        "modified": false,
+        "use": "空间音效及环境混音",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/hospital-bedside-cabinet.glb",
+      "bytes": 1419732,
+      "sha256": "3146313b0ecdc88c07ee93d2b09b36588a1dd1547ad36de3204a81c7b31c7901",
+      "origin": {
+        "author": "Mint",
+        "license": "CC0",
+        "original": "assets_source/ward/hospital-bedside-cabinet.glb",
+        "sourceHash": "3146313b0ecdc88c07ee93d2b09b36588a1dd1547ad36de3204a81c7b31c7901",
+        "use": "床头柜与护士站",
+        "modified": false,
+        "credit": false,
+        "url": "https://mint.gg/free-3d-models/hospital-bedside-cabinet",
+        "changes": "原件保留，运行时适配尺寸、色彩和摆放"
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/hospital-gurney-stretcher.glb",
+      "bytes": 1894984,
+      "sha256": "f1e78b4631c40b22f624fc89a16f2aed7831cc2f1254445871d7a2674260cc22",
+      "origin": {
+        "author": "Mint",
+        "license": "CC0",
+        "original": "assets_source/ward/hospital-gurney-stretcher.glb",
+        "sourceHash": "f1e78b4631c40b22f624fc89a16f2aed7831cc2f1254445871d7a2674260cc22",
+        "use": "转运推床",
+        "modified": false,
+        "credit": false,
+        "url": "https://mint.gg/free-3d-models/hospital-gurney-stretcher",
+        "changes": "原件保留，运行时适配尺寸、色彩和摆放"
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/hospital-patient-monitor.glb",
+      "bytes": 1148308,
+      "sha256": "efce1c8ee62384ee9d7a3407536b1458580942c2a189633cc999ad38dc9a4a5e",
+      "origin": {
+        "author": "Mint",
+        "license": "CC0",
+        "original": "assets_source/ward/hospital-patient-monitor.glb",
+        "sourceHash": "efce1c8ee62384ee9d7a3407536b1458580942c2a189633cc999ad38dc9a4a5e",
+        "url": "https://mint.gg/free-3d-models/hospital-patient-monitor",
+        "modified": false,
+        "credit": false,
+        "use": "转运室与牢房",
+        "creator": "scripts/ward_props.py",
+        "changes": "原始 GLB，游戏内实例化与调色"
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/hospital-privacy-screen.glb",
+      "bytes": 1494616,
+      "sha256": "1fce95ef085cda4c616c9bb589d508412dd94d32b94eee53afb1f343d1f2d165",
+      "origin": {
+        "author": "Mint",
+        "license": "CC0",
+        "original": "assets_source/ward/hospital-privacy-screen.glb",
+        "sourceHash": "1fce95ef085cda4c616c9bb589d508412dd94d32b94eee53afb1f343d1f2d165",
+        "url": "https://mint.gg/free-3d-models/hospital-privacy-screen",
+        "modified": false,
+        "credit": false,
+        "use": "转运室与牢房",
+        "creator": "scripts/ward_props.py",
+        "changes": "原始 GLB，游戏内实例化与调色"
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/hospital-waiting-room-chairs.glb",
+      "bytes": 1811184,
+      "sha256": "1addb8c7cd2ded023ad2be7c7b610b7775823ecb6fe6232555e59262cfe854a8",
+      "origin": {
+        "author": "Mint",
+        "license": "CC0",
+        "original": "assets_source/ward/hospital-waiting-room-chairs.glb",
+        "sourceHash": "1addb8c7cd2ded023ad2be7c7b610b7775823ecb6fe6232555e59262cfe854a8",
+        "use": "候诊区座椅",
+        "modified": false,
+        "credit": false,
+        "url": "https://mint.gg/free-3d-models/hospital-waiting-room-chairs",
+        "changes": "原件保留，运行时适配尺寸、色彩和摆放"
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/host0.mp3",
+      "bytes": 77304,
+      "sha256": "ca24abbadb867020508dccd05d57d41607680e8eca8c790c89d77f4cc7cf2926",
+      "origin": {
+        "author": "Little Robot Sound Factory",
+        "license": "CC BY 3.0",
+        "url": "https://opengameart.org/content/horror-sound-effects-library",
+        "original": "Horror%20Sound%20Library.zip / Horror Sound Library/Mp3/Zombie_00.mp3",
+        "date": "2026-12-14",
+        "modified": false,
+        "use": "空间音效及环境混音",
+        "credit": true
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/host1.mp3",
+      "bytes": 19626,
+      "sha256": "1480a88b64f79de589d1b7c26ddcd4d184e15cf9c94544ef79017db62fcd0f28",
+      "origin": {
+        "author": "Little Robot Sound Factory",
+        "license": "CC BY 3.0",
+        "url": "https://opengameart.org/content/horror-sound-effects-library",
+        "original": "Horror%20Sound%20Library.zip / Horror Sound Library/Mp3/Zombie_01.mp3",
+        "date": "2026-12-14",
+        "modified": false,
+        "use": "空间音效及环境混音",
+        "credit": true
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/host2.mp3",
+      "bytes": 62258,
+      "sha256": "d82a85cfcbffade0e68be72e828edbf022aae23361fddd62c42ff6b59f145365",
+      "origin": {
+        "author": "Little Robot Sound Factory",
+        "license": "CC BY 3.0",
+        "url": "https://opengameart.org/content/horror-sound-effects-library",
+        "original": "Horror%20Sound%20Library.zip / Horror Sound Library/Mp3/Zombie_02.mp3",
+        "date": "2026-12-14",
+        "modified": false,
+        "use": "空间音效及环境混音",
+        "credit": true
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/host3.mp3",
+      "bytes": 40315,
+      "sha256": "1fb9f86cfd25a87b5b99f68ce5fead948abc1b877efbb32a7118507cc5a3438d",
+      "origin": {
+        "author": "Little Robot Sound Factory",
+        "license": "CC BY 3.0",
+        "url": "https://opengameart.org/content/horror-sound-effects-library",
+        "original": "Horror%20Sound%20Library.zip / Horror Sound Library/Mp3/Zombie_04.mp3",
+        "date": "2026-12-14",
+        "modified": false,
+        "use": "空间音效及环境混音",
+        "credit": true
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/hostRush.mp3",
+      "bytes": 25895,
+      "sha256": "c431bb1958a506132a532bdcd96ef231a821acc30224b051a8ee8b4cde0cc88f",
+      "origin": {
+        "author": "Little Robot Sound Factory",
+        "license": "CC BY 3.0",
+        "url": "https://opengameart.org/content/horror-sound-effects-library",
+        "original": "Horror%20Sound%20Library.zip / Horror Sound Library/Mp3/Zombie_03.mp3",
+        "date": "2026-12-14",
+        "modified": false,
+        "use": "空间音效及环境混音",
+        "credit": true
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/industrial_wall_lamp.glb",
+      "bytes": 3775984,
+      "sha256": "88c2141ce599c638e2d308abf64f8222f111362efce4bbcc45b58956fd565709",
+      "origin": {
+        "author": "Kuutti Siitonen",
+        "license": "CC0",
+        "credit": false,
+        "modified": true,
+        "url": "https://polyhaven.com/a/industrial_wall_lamp",
+        "original": "assets_source/ward/industrial_wall_lamp.json",
+        "use": "监牢与转运室",
+        "creator": "scripts/ward_props.py",
+        "changes": "校验原件并合并为 GLB。壁灯玻璃改用透明材质。"
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/iv-fluid-bag.glb",
+      "bytes": 1638132,
+      "sha256": "8401d80d8ca75051adf0fd5d3257f4aeb85e485e5bb6c9e996b489940d153c18",
+      "origin": {
+        "author": "Mint",
+        "license": "CC0",
+        "original": "assets_source/ward/iv-fluid-bag.glb",
+        "sourceHash": "8401d80d8ca75051adf0fd5d3257f4aeb85e485e5bb6c9e996b489940d153c18",
+        "use": "吊袋与输液软管",
+        "modified": false,
+        "credit": false,
+        "url": "https://mint.gg/free-3d-models/iv-fluid-bag",
+        "changes": "原件保留，运行时适配尺寸、色彩和摆放"
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/iv-infusion-pump.glb",
+      "bytes": 1359316,
+      "sha256": "7a5c6d0aaebb07c54ada203436d6fba370843744113a9173246b49db7069f932",
+      "origin": {
+        "author": "Mint",
+        "license": "CC0",
+        "original": "assets_source/ward/iv-infusion-pump.glb",
+        "sourceHash": "7a5c6d0aaebb07c54ada203436d6fba370843744113a9173246b49db7069f932",
+        "use": "床旁输液泵",
+        "modified": false,
+        "credit": false,
+        "url": "https://mint.gg/free-3d-models/iv-infusion-pump",
+        "changes": "原件保留，运行时适配尺寸、色彩和摆放"
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/latch.wav",
+      "bytes": 53292,
+      "sha256": "27b4b6c3517c90d635295fca48fccd747950f869d680c871662f26038c3665ef",
+      "origin": {
+        "author": "Brian MacIntosh (BMacZero)",
+        "license": "CC0",
+        "url": "https://opengameart.org/content/mechanical-sounds",
+        "original": "mechanical2.wav",
+        "date": "2026-12-14",
+        "modified": false,
+        "use": "空间音效及环境混音",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/machine.mp3",
+      "bytes": 233384,
+      "sha256": "1a9a225709cc5d66ec9ba1d3cafda5ecb05ca51db78283c4fb3414303e132ba2",
+      "origin": {
+        "author": "Little Robot Sound Factory",
+        "license": "CC BY 3.0",
+        "url": "https://opengameart.org/content/horror-sound-effects-library",
+        "original": "Horror%20Sound%20Library.zip / Horror Sound Library/Mp3/Evil_Machine_Loop_00.mp3",
+        "date": "2026-12-14",
+        "modified": false,
+        "use": "空间音效及环境混音",
+        "credit": true
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/medical_box.glb",
+      "bytes": 1971848,
+      "sha256": "0c6de678bd663de3e377cdea8093bc05886b777764ce9ce5c63d1254c57bf089",
+      "origin": {
+        "author": "Ulan Cabanilla",
+        "license": "CC0",
+        "credit": false,
+        "modified": true,
+        "url": "https://polyhaven.com/a/medical_box",
+        "original": "assets_source/ward/medical_box.json",
+        "use": "监牢与转运室",
+        "creator": "scripts/ward_props.py",
+        "changes": "校验原件并合并为 GLB。壁灯玻璃改用透明材质。"
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/metal-medicine-cabinet.glb",
+      "bytes": 1293260,
+      "sha256": "024a68369cf507725152e4d2ed0e24c91ba4b6308c9335c0dc92af6ac9ea18f2",
+      "origin": {
+        "author": "Mint",
+        "license": "CC0",
+        "original": "assets_source/ward/metal-medicine-cabinet.glb",
+        "sourceHash": "024a68369cf507725152e4d2ed0e24c91ba4b6308c9335c0dc92af6ac9ea18f2",
+        "use": "药品柜",
+        "modified": false,
+        "credit": false,
+        "url": "https://mint.gg/free-3d-models/metal-medicine-cabinet",
+        "changes": "原件保留，运行时适配尺寸、色彩和摆放"
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/night.mp3",
+      "bytes": 638853,
+      "sha256": "14747493a79a18636073dbf02e4be9f8839ca618ce0d4f9eef60225b5b66ac52",
+      "origin": {
+        "author": "Little Robot Sound Factory",
+        "license": "CC BY 3.0",
+        "url": "https://opengameart.org/content/horror-sound-effects-library",
+        "original": "Horror%20Sound%20Library.zip / Horror Sound Library/Mp3/Ambience_Hell_01.mp3",
+        "date": "2026-12-14",
+        "modified": false,
+        "use": "空间音效及环境混音",
+        "credit": true
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/oldc.jpg",
+      "bytes": 850524,
+      "sha256": "391649dbb391c978b0d95cdd2351617fe3b7a577e432b94171208e576c9b2c63",
+      "origin": {
+        "name": "damaged_plaster",
+        "author": [
+          "Amal Kumar"
+        ],
+        "source": "https://polyhaven.com/a/damaged_plaster",
+        "license": "CC0",
+        "date": "2026-12-14",
+        "original": "damaged_plaster_diff_1k.jpg",
+        "modified": false,
+        "use": "监牢、转运间、血水医院与镜厅",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/oldn.jpg",
+      "bytes": 959148,
+      "sha256": "9d2e4c261211c951fc424fe695483596e821f86b13d1d05485551ef0240d6b67",
+      "origin": {
+        "name": "damaged_plaster",
+        "author": [
+          "Amal Kumar"
+        ],
+        "source": "https://polyhaven.com/a/damaged_plaster",
+        "license": "CC0",
+        "date": "2026-12-14",
+        "original": "damaged_plaster_nor_gl_1k.jpg",
+        "modified": false,
+        "use": "监牢、转运间、血水医院与镜厅",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/oldr.jpg",
+      "bytes": 421151,
+      "sha256": "595b9cc69e163687c27681f73fae4a34f5f82ecd70a1ce3867fc8026a0db76cb",
+      "origin": {
+        "name": "damaged_plaster",
+        "author": [
+          "Amal Kumar"
+        ],
+        "source": "https://polyhaven.com/a/damaged_plaster",
+        "license": "CC0",
+        "date": "2026-12-14",
+        "original": "damaged_plaster_rough_1k.jpg",
+        "modified": false,
+        "use": "监牢、转运间、血水医院与镜厅",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/oxygen-mask-with-tube.glb",
+      "bytes": 1989352,
+      "sha256": "0cc06e21ae9be476c2ead0c8bed0a911f53c13758934be2814dafbaa61c7a411",
+      "origin": {
+        "author": "Mint",
+        "license": "CC0",
+        "original": "assets_source/ward/oxygen-mask-with-tube.glb",
+        "sourceHash": "0cc06e21ae9be476c2ead0c8bed0a911f53c13758934be2814dafbaa61c7a411",
+        "use": "复苏面罩、扣件与手持演出",
+        "modified": false,
+        "credit": false,
+        "url": "https://mint.gg/free-3d-models/oxygen-mask-with-tube",
+        "changes": "原件保留，运行时截取面罩并调整透明度，使用随手部运动的管线"
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/pant.mp3",
+      "bytes": 39656,
+      "sha256": "b73ee535b4f40fab3cdc461059387bec731362250d9eb8ff7f11c264bc1e299c",
+      "origin": {
+        "author": "Little Robot Sound Factory",
+        "license": "CC BY 3.0",
+        "url": "https://opengameart.org/content/horror-sound-effects-library",
+        "original": "Horror%20Sound%20Library.zip / Horror Sound Library/Mp3/Breath Scared/Breath_Scared_02.mp3",
+        "date": "2026-12-14",
+        "modified": false,
+        "use": "空间音效及环境混音",
+        "credit": true
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/portrait.jpg",
+      "bytes": 406403,
+      "sha256": "f1aa7741344ccd12a8101cfa856a97abfe464dcbc8ed122d6b77e1ff3a47276a",
+      "origin": {
+        "creator": "OpenAI ImageGen",
+        "use": "三章首页群像",
+        "original": "assets_source/title/portrait.png",
+        "sourceHash": "c47e501ed28f89864f7b580fd226e51da72b90c07c52f0a2cbbb535b79375224",
+        "sources": [
+          "artifacts/ward/cast.png",
+          "artifacts/mirror/chrome/24-clinger.jpg"
+        ],
+        "license": "本项目生成插画，角色参考来自项目自有实机画面与清单中的 CC0 模型",
+        "changes": "JPEG 编码",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/pryMetal.ogg",
+      "bytes": 9663,
+      "sha256": "64e7b8d40642f59c0aa2f925d66ce9333b0cbb20bc010f1496cd89cd7197d247",
+      "origin": {
+        "author": "rubberduck",
+        "license": "CC0",
+        "url": "https://opengameart.org/content/100-cc0-sfx-2",
+        "original": "sfx.zip / sfx100v2_metal_05.ogg",
+        "date": "2026-12-14",
+        "modified": false,
+        "use": "空间音效及环境混音",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/rattle.wav",
+      "bytes": 68652,
+      "sha256": "65ae71cd800986e4e4c0c1a180221c0f240f6ffd9e306f8634c0335a5e3f039a",
+      "origin": {
+        "author": "Brian MacIntosh (BMacZero)",
+        "license": "CC0",
+        "url": "https://opengameart.org/content/mechanical-sounds",
+        "original": "rattle1.wav",
+        "date": "2026-12-14",
+        "modified": false,
+        "use": "空间音效及环境混音",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/rustc.jpg",
+      "bytes": 471866,
+      "sha256": "b086937b45c3628116a838363364a29bd3c5d2542cff906ec1d92d681ee80e15",
+      "origin": {
+        "name": "rusty_painted_metal",
+        "author": [
+          "Amal Kumar"
+        ],
+        "source": "https://polyhaven.com/a/rusty_painted_metal",
+        "license": "CC0",
+        "date": "2026-12-14",
+        "original": "rusty_painted_metal_diff_1k.jpg",
+        "modified": false,
+        "use": "监牢、转运间、血水医院与镜厅",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/rustn.jpg",
+      "bytes": 484158,
+      "sha256": "f3372e2f60517df2d0e02c1472eb24071d95182d771c30b7ecd8e1b5142768bb",
+      "origin": {
+        "name": "rusty_painted_metal",
+        "author": [
+          "Amal Kumar"
+        ],
+        "source": "https://polyhaven.com/a/rusty_painted_metal",
+        "license": "CC0",
+        "date": "2026-12-14",
+        "original": "rusty_painted_metal_nor_gl_1k.jpg",
+        "modified": false,
+        "use": "监牢、转运间、血水医院与镜厅",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/rustr.jpg",
+      "bytes": 318766,
+      "sha256": "2d1c355c793c5886ef9dcecfc06da354e30218a84a9fe28de37741d2f2ed5aaa",
+      "origin": {
+        "name": "rusty_painted_metal",
+        "author": [
+          "Amal Kumar"
+        ],
+        "source": "https://polyhaven.com/a/rusty_painted_metal",
+        "license": "CC0",
+        "date": "2026-12-14",
+        "original": "rusty_painted_metal_rough_1k.jpg",
+        "modified": false,
+        "use": "监牢、转运间、血水医院与镜厅",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/scrape.ogg",
+      "bytes": 9891,
+      "sha256": "d33548b1b6d977ecd5b8433c305dd99533232a2aad40d2e0bc5bc90e8549cbd2",
+      "origin": {
+        "author": "rubberduck",
+        "license": "CC0",
+        "url": "https://opengameart.org/content/100-cc0-sfx-2",
+        "original": "sfx.zip / sfx100v2_metal_02.ogg",
+        "date": "2026-12-14",
+        "modified": false,
+        "use": "空间音效及环境混音",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/scream.mp3",
+      "bytes": 25240,
+      "sha256": "888fd168c98a0669ab7b6ecd69e53ea9f4b508190df20b0f6f26a5ecb2fee5a8",
+      "origin": {
+        "author": "Little Robot Sound Factory",
+        "license": "CC BY 3.0",
+        "url": "https://opengameart.org/content/horror-sound-effects-library",
+        "original": "Horror%20Sound%20Library.zip / Horror Sound Library/Mp3/Scream_Male_02.mp3",
+        "date": "2026-12-14",
+        "modified": false,
+        "use": "空间音效及环境混音",
+        "credit": true
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/seep.ogg",
+      "bytes": 104892,
+      "sha256": "32bc3462ebd2376d9b84e8f602969f8c2a475f589adee9804207e19116cda768",
+      "origin": {
+        "author": "rubberduck",
+        "license": "CC0",
+        "url": "https://opengameart.org/content/100-cc0-sfx-2",
+        "original": "sfx.zip / sfx100v2_loop_water_02.ogg",
+        "date": "2026-12-14",
+        "modified": false,
+        "use": "空间音效及环境混音",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/shut.ogg",
+      "bytes": 7136,
+      "sha256": "5ea1f077585fb655220a19bcd5cfaf44d60151652339cdcecc86b1fc3b4fe94d",
+      "origin": {
+        "author": "rubberduck",
+        "license": "CC0",
+        "url": "https://opengameart.org/content/100-cc0-sfx-2",
+        "original": "sfx.zip / sfx100v2_metal_hit_02.ogg",
+        "date": "2026-12-14",
+        "modified": false,
+        "use": "空间音效及环境混音",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/snarl.wav",
+      "bytes": 249128,
+      "sha256": "ac7afb86566808f2d5b2ebf58dc3b68a0d1c2cd64cd8135d09a8d56af62928d7",
+      "origin": {
+        "author": "Ogrebane",
+        "license": "CC0",
+        "url": "https://opengameart.org/content/monster-sound-effects-pack",
+        "original": "monster_sfx_pack.zip / monster_sfx_pack/monster-8.wav",
+        "date": "2026-12-14",
+        "modified": false,
+        "use": "空间音效及环境混音",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/strain.mp3",
+      "bytes": 25236,
+      "sha256": "c9ad4985ca7821d0fe58158ecdcecc5573f0d8be57207e8a1f59077348318e5e",
+      "origin": {
+        "author": "Little Robot Sound Factory",
+        "license": "CC BY 3.0",
+        "url": "https://opengameart.org/content/horror-sound-effects-library",
+        "original": "Horror%20Sound%20Library.zip / Horror Sound Library/Mp3/Breath Scared/Breath_Scared_03.mp3",
+        "date": "2026-12-14",
+        "modified": false,
+        "use": "空间音效及环境混音",
+        "credit": true
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/surgical-operating-light.glb",
+      "bytes": 1383288,
+      "sha256": "39d3dac8e3802bb6b90afb2907a5ad3ba0c91adcb8aa0b44b869f0129dbf5edf",
+      "origin": {
+        "author": "Mint",
+        "license": "CC0",
+        "original": "assets_source/ward/surgical-operating-light.glb",
+        "sourceHash": "39d3dac8e3802bb6b90afb2907a5ad3ba0c91adcb8aa0b44b869f0129dbf5edf",
+        "use": "复苏室无影灯",
+        "modified": false,
+        "credit": false,
+        "url": "https://mint.gg/free-3d-models/surgical-operating-light",
+        "changes": "原件保留，运行时适配尺寸、色彩和摆放"
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/tilec.jpg",
+      "bytes": 585084,
+      "sha256": "33b9caead078f88174553d1ba5fdbb627464cb6ff0b56e7eaee7c01fa2464958",
+      "origin": {
+        "name": "dirty_tiles",
+        "author": [
+          "Matterfield",
+          "Jenelle van Heerden"
+        ],
+        "source": "https://polyhaven.com/a/dirty_tiles",
+        "license": "CC0",
+        "date": "2026-12-14",
+        "original": "dirty_tiles_diff_1k.jpg",
+        "modified": false,
+        "use": "监牢、转运间、血水医院与镜厅",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/tilen.jpg",
+      "bytes": 543981,
+      "sha256": "1074a89efb3ac073edfc03fb50f34ce5ebc6330c1a7c937d2d6dfc1279f21d84",
+      "origin": {
+        "name": "dirty_tiles",
+        "author": [
+          "Matterfield",
+          "Jenelle van Heerden"
+        ],
+        "source": "https://polyhaven.com/a/dirty_tiles",
+        "license": "CC0",
+        "date": "2026-12-14",
+        "original": "dirty_tiles_nor_gl_1k.jpg",
+        "modified": false,
+        "use": "监牢、转运间、血水医院与镜厅",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/tiler.jpg",
+      "bytes": 555155,
+      "sha256": "ddd6fbfc6e62627574bcb2809a46e7c2d118ab46444d067be5fcc9e4ae0c6891",
+      "origin": {
+        "name": "dirty_tiles",
+        "author": [
+          "Matterfield",
+          "Jenelle van Heerden"
+        ],
+        "source": "https://polyhaven.com/a/dirty_tiles",
+        "license": "CC0",
+        "date": "2026-12-14",
+        "original": "dirty_tiles_rough_1k.jpg",
+        "modified": false,
+        "use": "监牢、转运间、血水医院与镜厅",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/tool_cart.glb",
+      "bytes": 3171480,
+      "sha256": "4f79e919aa71a50ba211faf3bf4db02c3a205b8cb7d489efe8c14d306bfbb8f4",
+      "origin": {
+        "author": "Savva Zakharov",
+        "license": "CC0",
+        "credit": false,
+        "modified": true,
+        "url": "https://polyhaven.com/a/tool_cart",
+        "original": "assets_source/ward/tool_cart.json",
+        "use": "监牢与转运室",
+        "creator": "scripts/ward_props.py",
+        "changes": "校验原件并合并为 GLB。壁灯玻璃改用透明材质。"
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/wallc.jpg",
+      "bytes": 440121,
+      "sha256": "21455a65cae020ef32f79a00605eb706d7bbd2d47716485a94a3f6571460d254",
+      "origin": {
+        "name": "peeling_painted_wall",
+        "author": [
+          "Dimitrios Savva"
+        ],
+        "source": "https://polyhaven.com/a/peeling_painted_wall",
+        "license": "CC0",
+        "date": "2026-12-14",
+        "original": "peeling_painted_wall_diff_1k.jpg",
+        "modified": false,
+        "use": "监牢、转运间、血水医院与镜厅",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/walln.jpg",
+      "bytes": 910482,
+      "sha256": "c1d15c30b089861dbc2995492ec77cd64f530a35bb340879fe0dc86ec3bb9b5c",
+      "origin": {
+        "name": "peeling_painted_wall",
+        "author": [
+          "Dimitrios Savva"
+        ],
+        "source": "https://polyhaven.com/a/peeling_painted_wall",
+        "license": "CC0",
+        "date": "2026-12-14",
+        "original": "peeling_painted_wall_nor_gl_1k.jpg",
+        "modified": false,
+        "use": "监牢、转运间、血水医院与镜厅",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/wallr.jpg",
+      "bytes": 134529,
+      "sha256": "3fb5d1dee361142a6c9184fe59ba07931dcf2b4d547676f2042b4d40dbed8332",
+      "origin": {
+        "name": "peeling_painted_wall",
+        "author": [
+          "Dimitrios Savva"
+        ],
+        "source": "https://polyhaven.com/a/peeling_painted_wall",
+        "license": "CC0",
+        "date": "2026-12-14",
+        "original": "peeling_painted_wall_rough_1k.jpg",
+        "modified": false,
+        "use": "监牢、转运间、血水医院与镜厅",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/wet1.ogg",
+      "bytes": 8079,
+      "sha256": "c2663b62fc7239972c044719b95daec4004976fc9bd0a1678c06170d99a3d408",
+      "origin": {
+        "author": "rubberduck",
+        "license": "CC0",
+        "url": "https://opengameart.org/content/100-cc0-sfx-2",
+        "original": "sfx.zip / sfx100v2_footstep_wet_01.ogg",
+        "date": "2026-12-14",
+        "modified": false,
+        "use": "空间音效及环境混音",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/wet2.ogg",
+      "bytes": 9330,
+      "sha256": "b2cfbdd75ee970dcb68cc157fec818eda2f5802989b0da684aa67817cb914b52",
+      "origin": {
+        "author": "rubberduck",
+        "license": "CC0",
+        "url": "https://opengameart.org/content/100-cc0-sfx-2",
+        "original": "sfx.zip / sfx100v2_footstep_wet_02.ogg",
+        "date": "2026-12-14",
+        "modified": false,
+        "use": "空间音效及环境混音",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/wet3.ogg",
+      "bytes": 9029,
+      "sha256": "4d475dd54d72a862cb72fcff4d1970161e619352f500f8b75755a2f5e987513e",
+      "origin": {
+        "author": "rubberduck",
+        "license": "CC0",
+        "url": "https://opengameart.org/content/100-cc0-sfx-2",
+        "original": "sfx.zip / sfx100v2_footstep_wet_03.ogg",
+        "date": "2026-12-14",
+        "modified": false,
+        "use": "空间音效及环境混音",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/wheelchair_01.glb",
+      "bytes": 1747428,
+      "sha256": "038b27ebfdf78170b71e90f5250f093f10288ee39810e025a2b94ecd08a71229",
+      "origin": {
+        "author": "Garreth Dean",
+        "license": "CC0",
+        "credit": false,
+        "modified": true,
+        "url": "https://polyhaven.com/a/wheelchair_01",
+        "original": "assets_source/ward/wheelchair_01.json",
+        "use": "监牢与转运室",
+        "creator": "scripts/ward_props.py",
+        "changes": "校验原件并合并为 GLB。壁灯玻璃改用透明材质。"
+      },
+      "status": "许可与出处已核对"
+    },
+    {
+      "file": "public/assets/whine.ogg",
+      "bytes": 9408,
+      "sha256": "33c7d65086795882b8ffaaa215be3b38695dcca5e2112e5d9e3fe6e67328dae7",
+      "origin": {
+        "author": "rubberduck",
+        "license": "CC0",
+        "url": "https://opengameart.org/content/100-cc0-sfx-2",
+        "original": "sfx.zip / sfx100v2_metal_04.ogg",
+        "date": "2026-12-14",
+        "modified": false,
+        "use": "空间音效及环境混音",
+        "credit": false
+      },
+      "status": "许可与出处已核对"
+    }
+  ],
+  "generated": [
+    "scripts/render-ambush.mjs 渲染四个入场近景，附身者使用第三章的孤眼印记。按键页四段短音效取自 Ogrebane 的 snarl.wav、growl.wav，rubberduck 的 clang.ogg、wet1.ogg、wet2.ogg、scrape.ogg 和 psychhead_ 的 hitTurn.wav，均为 CC0。截取、变调、倒放、混音并淡出。",
+    "临床场景自制监护屏和波形、病历、隔帘、接线及环境演出。8 件 Mint 医疗模型的原件、许可与散列见 inventory。",
+    "第三章复用本地 Patient、Host、材质和音源。src/actors/clinger.ts 制作绷带、附身姿势、变形与脱离动画。src/world/silver.ts 使用 Three.js Reflector（MIT）。src/world/votive.ts 自制镜框、烛台、建筑和痕迹。src/game/mirrorPlan.ts 原创九枚印记，src/audio/sound.ts 合成烛芯声音。",
+    "第二章复用第一章 GLB、PBR、录音与其原许可。Patient 用于主角，Host 和 Orderly 用于漂浮遗体，Veil 改作水中感染者，Warden 再次登场。",
+    "src/world/infirmary.ts、bays.ts、airlock.ts 自制医疗连接、柜台、病床附件、隔离门、演出道具及绘制标牌。src/actors/bedside.ts、wardCast.ts 程序化动作。",
+    "src/world/blood.ts 自制水面与波纹着色器、粒子，调用 Three.js Reflector（MIT）。src/audio/sound.ts 合成监测仪与浪花声。",
+    "src/world/craft.ts、prison.ts、ward.ts、interlock.ts、src/ui/relay.ts 程序化结构、道具、标牌、污渍、水渍、灯光与贴花。依赖 Three.js 和系统字体，不分发字体。",
+    "src/actors/ 服饰附件、道具、步态、手部约束与演出。依赖上述 GLB。",
+    "src/audio/sound.ts 素材混音、冲撞低频、铁链共振、马达与耳鸣合成。",
+    "src/world/film.ts 自行编写调色与景深效果。Three.js MIT，详见 public/credits.txt。"
+  ]
+}
